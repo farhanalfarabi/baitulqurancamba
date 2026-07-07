@@ -3,11 +3,11 @@
     {{-- Section Header --}}
     <div class="flex flex-col gap-[10px] md:gap-[20px] items-center w-full">
         <div class="bg-white border-2 border-[#262626] flex items-start px-[14px] py-[8px] rounded-[6px]">
-            <p class="font-['Outfit'] font-medium text-[#333] text-[14px] leading-[1.5] whitespace-nowrap">Our Progressive Journey</p>
+            <p class="font-['Outfit'] font-medium text-[#333] text-[14px] leading-[1.5] whitespace-nowrap">Perjalanan Pondok</p>
         </div>
-        <h2 class="font-['Raleway'] font-bold text-[#1a1a1a] text-[38px] md:text-[48px] xl:text-[58px] leading-[1.3] text-center">Our History</h2>
+        <h2 class="font-['Raleway'] font-bold text-[#1a1a1a] text-[38px] md:text-[48px] xl:text-[58px] leading-[1.3] text-center">Sejarah Kami</h2>
         <p class="font-['Outfit'] font-medium text-[#333] text-[16px] leading-[1.5] text-center max-w-[700px]">
-            Founded with a passion for early education in 2005, our kindergarten school boasts a rich history of empowering young learners to reach their potential through innovative teaching methods and a supportive learning environment.
+            Perjalanan Pondok Pesantren Tahfizh Baitul Qur'an Camba sejak berdiri tahun 2016 hingga berkembang menjadi lembaga pendidikan Islam yang dipercaya masyarakat.
         </p>
     </div>
 
@@ -15,27 +15,27 @@
     <div class="flex flex-col gap-[20px] md:gap-[30px] w-full">
         @foreach([
             [
-                'year'  => '2005–2010',
-                'title' => 'Inception and Growth',
-                'desc'  => 'Established in 2005, our kindergarten school began its journey with a vision to provide a nurturing space for young minds to explore, learn, and grow. Over the next five years, we witnessed significant growth.',
+                'year'  => '2016',
+                'title' => 'Berdiri dan Memulai',
+                'desc'  => 'Pondok Pesantren Tahfizh Baitul Qur\'an Camba resmi berdiri pada tahun 2016 dengan visi mencetak generasi Qur\'ani. Dimulai dengan jumlah santri yang terbatas, pondok ini hadir sebagai jawaban atas kebutuhan masyarakat akan lembaga pendidikan Islam yang berfokus pada tahfizh Al-Qur\'an.',
                 'bg'    => 'bg-[#ffdecc]',
             ],
             [
-                'year'  => '2011–2015',
-                'title' => 'Expansion and Recognition',
-                'desc'  => 'These years marked as a period of expansion and recognition for our school. As we extended our facilities and enhanced our curriculum, we received accolades for our commitment to quality education and innovative teaching methodologies.',
+                'year'  => '2017–2019',
+                'title' => 'Pengembangan Kurikulum',
+                'desc'  => 'Pondok mulai memperkuat kurikulum dengan memadukan pendidikan tahfizh, ilmu agama, dan kurikulum nasional. Program dakwah internal pun mulai dijalankan untuk mengasah kemampuan muballigh para santri sejak dini.',
                 'bg'    => 'bg-[#cce8ff]',
             ],
             [
-                'year'  => '2016–2020',
-                'title' => 'Innovation and Technology',
-                'desc'  => 'Innovation became the driving force behind our kindergarten\'s progress from 2016 to 2020. Embracing the latest educational technologies, we crafted engaging and interactive learning experiences for our students.',
+                'year'  => '2020–2022',
+                'title' => 'Izin Resmi & Ijazah',
+                'desc'  => 'Pondok Pesantren Tahfizh Baitul Qur\'an Camba resmi memperoleh izin operasional sekolah dan kewenangan menerbitkan ijazah. Pencapaian ini menjadi tonggak penting yang memperkuat kepercayaan masyarakat terhadap kualitas pendidikan pondok.',
                 'bg'    => 'bg-[#ccffe8]',
             ],
             [
-                'year'  => '2021–2023',
-                'title' => 'Resilience and Future Horizons',
-                'desc'  => 'Adapting to new challenges, we remained committed to our mission of providing an exceptional early education. Looking ahead with optimism, we envision a future filled with boundless possibilities as we continue shaping the leaders and thinkers of tomorrow.',
+                'year'  => '2023–Kini',
+                'title' => 'Tumbuh & Berkembang',
+                'desc'  => 'Pondok terus bertumbuh dengan semakin banyaknya santri yang bergabung dari berbagai daerah. Program eskul, kepemimpinan, dan dakwah eksternal terus diperkuat untuk menjawab tantangan zaman dan mewujudkan generasi muhaffizh, muballigh, dan mujaahid.',
                 'bg'    => 'bg-[#fdf4e8]',
             ],
         ] as $i => $item)

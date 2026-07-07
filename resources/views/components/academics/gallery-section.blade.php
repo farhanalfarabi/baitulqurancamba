@@ -3,22 +3,22 @@
     {{-- Section Header --}}
     <div class="flex flex-col gap-[10px] md:gap-[20px] items-center w-full">
         <div class="bg-white border-2 border-[#262626] flex items-start px-[14px] py-[8px] rounded-[6px]">
-            <p class="font-['Outfit'] font-medium text-[#333] text-[14px] leading-[1.5] whitespace-nowrap">Our Gallery</p>
+            <p class="font-['Outfit'] font-medium text-[#333] text-[14px] leading-[1.5] whitespace-nowrap">Galeri Pondok</p>
         </div>
-        <h2 class="font-['Raleway'] font-bold text-[#1a1a1a] text-[38px] md:text-[48px] xl:text-[58px] leading-[1.3] text-center">Our Rooms Gallery</h2>
+        <h2 class="font-['Raleway'] font-bold text-[#1a1a1a] text-[38px] md:text-[48px] xl:text-[58px] leading-[1.3] text-center">Galeri Fasilitas & Kegiatan</h2>
         <p class="font-['Outfit'] font-medium text-[#333] text-[16px] leading-[1.5] text-center max-w-[700px]">
-            Step into our Gallery and immerse yourself in a visual journey of cherished moments and unforgettable experiences at our kindergarten school.
+            Sekilas pandang suasana kehidupan di Pondok Pesantren Tahfizh Baitul Qur'an Camba — dari kegiatan belajar, ibadah, hingga fasilitas yang tersedia untuk para santri.
         </p>
     </div>
 
     {{-- Tabs --}}
-    <div class="flex flex-wrap gap-[10px] md:gap-[14px] items-center w-full" x-data="{ activeTab: 'classroom' }">
+    <div class="flex flex-wrap gap-[10px] md:gap-[14px] items-center w-full" x-data="{ activeTab: 'belajar' }">
         @foreach([
-            ['id' => 'classroom',    'label' => 'Classrooms'],
-            ['id' => 'library',      'label' => 'Library'],
-            ['id' => 'science',      'label' => 'Science Lab'],
-            ['id' => 'computer',     'label' => 'Computer Lab'],
-            ['id' => 'garden',       'label' => 'Garden & Nature'],
+            ['id' => 'belajar',    'label' => 'Kegiatan Belajar'],
+            ['id' => 'tahfidz',   'label' => 'Tahfidz & Taklim'],
+            ['id' => 'eskul',     'label' => 'Ekstrakurikuler'],
+            ['id' => 'fasilitas', 'label' => 'Fasilitas'],
+            ['id' => 'kegiatan',  'label' => 'Kegiatan Lainnya'],
         ] as $tab)
         <button
             @click="activeTab = '{{ $tab['id'] }}'"
@@ -28,82 +28,82 @@
         </button>
         @endforeach
 
-        {{-- Classroom --}}
-        <div x-show="activeTab === 'classroom'" class="w-full mt-[10px]">
+        {{-- Kegiatan Belajar --}}
+        <div x-show="activeTab === 'belajar'" class="w-full mt-[10px]">
             <div class="bg-white border-2 border-[#262626] flex flex-col gap-[20px] md:gap-[30px] p-[20px] md:p-[40px] rounded-[12px] shadow-[4px_4px_0px_#262626] w-full">
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-[14px] md:gap-[20px]">
-                    @for($i = 1; $i <= 6; $i++)
+                    @foreach(['kelas.jpg','suasana-kelas.jpg','suasana-kelas-2.jpg','tarbiah.jpg','tarbiah-2.jpg','upacara.jpg'] as $photo)
                     <div class="bg-[#ffdecc] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[140px] md:h-[200px] xl:h-[240px]">
-                        <img src="{{ asset('images/classroom-' . $i . '.png') }}" alt="Classroom {{ $i }}" class="w-full h-full object-cover">
+                        <img src="{{ asset('build/assets/pondok/' . $photo) }}" alt="Kegiatan Belajar" class="w-full h-full object-cover">
                     </div>
-                    @endfor
+                    @endforeach
                 </div>
                 <p class="font-['Outfit'] font-medium text-[#4c4c4d] text-[15px] md:text-[18px] leading-[1.5]">
-                    Our well-equipped classrooms are designed to provide a nurturing and stimulating learning environment. Each classroom is thoughtfully arranged to inspire creativity, curiosity, and engagement.
+                    Suasana belajar yang kondusif dan penuh semangat — santri ditempa dengan disiplin, ketelitian, dan rasa cinta terhadap ilmu di setiap sesi pembelajaran.
                 </p>
             </div>
         </div>
 
-        {{-- Library --}}
-        <div x-show="activeTab === 'library'" class="w-full mt-[10px]">
+        {{-- Tahfidz & Taklim --}}
+        <div x-show="activeTab === 'tahfidz'" class="w-full mt-[10px]">
             <div class="bg-white border-2 border-[#262626] flex flex-col gap-[20px] md:gap-[30px] p-[20px] md:p-[40px] rounded-[12px] shadow-[4px_4px_0px_#262626] w-full">
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-[14px] md:gap-[20px]">
-                    @for($i = 1; $i <= 6; $i++)
+                    @foreach(['halaqah-tahfidz.jpg','halaqah-tahfidz-2.jpg','taklim-kitab-kuning.jpg','taklim-kitab-kuning-2.jpg','taklim-kitab-kuning-3.jpg','masjid.jpg'] as $photo)
                     <div class="bg-[#cce8ff] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[140px] md:h-[200px] xl:h-[240px]">
-                        <img src="{{ asset('images/library-' . $i . '.png') }}" alt="Library {{ $i }}" class="w-full h-full object-cover">
+                        <img src="{{ asset('build/assets/pondok/' . $photo) }}" alt="Tahfidz & Taklim" class="w-full h-full object-cover">
                     </div>
-                    @endfor
+                    @endforeach
                 </div>
                 <p class="font-['Outfit'] font-medium text-[#4c4c4d] text-[15px] md:text-[18px] leading-[1.5]">
-                    Our expansive library is a treasure trove of books, fostering a love for reading and supporting students' literacy development.
+                    Program halaqah tahfidz dan taklim kitab kuning berjalan secara intensif, membimbing santri menghafal Al-Qur'an dan memperdalam ilmu agama dari sumber-sumber otentik.
                 </p>
             </div>
         </div>
 
-        {{-- Science Lab --}}
-        <div x-show="activeTab === 'science'" class="w-full mt-[10px]">
+        {{-- Ekstrakurikuler --}}
+        <div x-show="activeTab === 'eskul'" class="w-full mt-[10px]">
             <div class="bg-white border-2 border-[#262626] flex flex-col gap-[20px] md:gap-[30px] p-[20px] md:p-[40px] rounded-[12px] shadow-[4px_4px_0px_#262626] w-full">
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-[14px] md:gap-[20px]">
-                    @for($i = 1; $i <= 6; $i++)
+                    @foreach(['eskul-futsal.jpg','eskul-takraw.jpg','eskul-takraw-2.jpg','eskul-volly.jpg','eskul-keterampilan-dakwah.jpg','pidato-3-bahasa.jpg'] as $photo)
                     <div class="bg-[#ccffe8] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[140px] md:h-[200px] xl:h-[240px]">
-                        <img src="{{ asset('images/science-' . $i . '.png') }}" alt="Science Lab {{ $i }}" class="w-full h-full object-cover">
+                        <img src="{{ asset('build/assets/pondok/' . $photo) }}" alt="Ekstrakurikuler" class="w-full h-full object-cover">
                     </div>
-                    @endfor
+                    @endforeach
                 </div>
                 <p class="font-['Outfit'] font-medium text-[#4c4c4d] text-[15px] md:text-[18px] leading-[1.5]">
-                    Our hands-on science lab allows students to conduct experiments and explore scientific concepts in a fun and interactive way.
+                    Beragam kegiatan ekstrakurikuler tersedia untuk mengembangkan potensi santri — mulai dari olahraga (futsal, takraw, voli), keterampilan dakwah, hingga pidato tiga bahasa.
                 </p>
             </div>
         </div>
 
-        {{-- Computer Lab --}}
-        <div x-show="activeTab === 'computer'" class="w-full mt-[10px]">
+        {{-- Fasilitas --}}
+        <div x-show="activeTab === 'fasilitas'" class="w-full mt-[10px]">
             <div class="bg-white border-2 border-[#262626] flex flex-col gap-[20px] md:gap-[30px] p-[20px] md:p-[40px] rounded-[12px] shadow-[4px_4px_0px_#262626] w-full">
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-[14px] md:gap-[20px]">
-                    @for($i = 1; $i <= 6; $i++)
+                    @foreach(['asrama.jpg','masjid-2.jpg','gazebo.jpg','kantor.jpg','rumah-tamu.jpg','uks.jpg'] as $photo)
                     <div class="bg-[#fdf4e8] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[140px] md:h-[200px] xl:h-[240px]">
-                        <img src="{{ asset('images/computer-' . $i . '.png') }}" alt="Computer Lab {{ $i }}" class="w-full h-full object-cover">
+                        <img src="{{ asset('build/assets/pondok/' . $photo) }}" alt="Fasilitas Pondok" class="w-full h-full object-cover">
                     </div>
-                    @endfor
+                    @endforeach
                 </div>
                 <p class="font-['Outfit'] font-medium text-[#4c4c4d] text-[15px] md:text-[18px] leading-[1.5]">
-                    Equipped with age-appropriate technology, the computer lab enhances students' digital literacy and computational skills.
+                    Fasilitas pondok yang lengkap dan nyaman meliputi asrama, masjid, gazebo, kantor, rumah tamu, serta UKS — semua dirancang untuk menunjang kehidupan dan pembelajaran santri secara optimal.
                 </p>
             </div>
         </div>
 
-        {{-- Garden --}}
-        <div x-show="activeTab === 'garden'" class="w-full mt-[10px]">
+        {{-- Kegiatan Lainnya --}}
+        <div x-show="activeTab === 'kegiatan'" class="w-full mt-[10px]">
             <div class="bg-white border-2 border-[#262626] flex flex-col gap-[20px] md:gap-[30px] p-[20px] md:p-[40px] rounded-[12px] shadow-[4px_4px_0px_#262626] w-full">
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-[14px] md:gap-[20px]">
-                    @for($i = 1; $i <= 6; $i++)
-                    <div class="bg-[#ccffe8] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[140px] md:h-[200px] xl:h-[240px]">
-                        <img src="{{ asset('images/garden-' . $i . '.png') }}" alt="Garden {{ $i }}" class="w-full h-full object-cover">
+                    @foreach(['leadership.jpg','leadership-2.jpg','leadership-3.jpg','upacara-2.jpg','rumah-tamu-2.jpg','masjid.jpg'] as $photo)
+                    <div class="bg-[#f4e8fd] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[140px] md:h-[200px] xl:h-[240px]">
+                        <img src="{{ asset('build/assets/pondok/' . $photo) }}" alt="Kegiatan Lainnya" class="w-full h-full object-cover">
                     </div>
-                    @endfor
+                    @endforeach
                 </div>
                 <p class="font-['Outfit'] font-medium text-[#4c4c4d] text-[15px] md:text-[18px] leading-[1.5]">
-                    Our garden and nature area offer an opportunity for children to connect with nature and learn about plants and the environment.
+                    Berbagai kegiatan pembinaan karakter dan kepemimpinan turut memperkaya pengalaman santri — dari pelatihan leadership, upacara, hingga kegiatan penyambutan tamu dan silaturahmi.
                 </p>
             </div>
         </div>

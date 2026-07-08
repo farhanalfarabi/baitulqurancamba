@@ -53,7 +53,7 @@
     <div class="flex flex-col gap-[30px] md:gap-[40px]">
         {{-- Year Header --}}
         <div class="flex items-center gap-[20px]">
-            <div class="bg-[#ff8d4d] border-2 border-[#262626] px-[20px] py-[10px] rounded-[8px] shadow-[4px_4px_0px_#262626]">
+            <div class="bg-primary border-2 border-[#262626] px-[20px] py-[10px] rounded-[8px] shadow-[4px_4px_0px_#262626]">
                 <span class="font-['Raleway'] font-extrabold text-white text-[28px] md:text-[36px] leading-none">2025</span>
             </div>
             <div class="flex-1 h-[2px] bg-[#262626]"></div>
@@ -175,7 +175,7 @@
             {{-- Prev --}}
             <button
                 @click="prev()"
-                class="shrink-0 bg-white border-2 border-[#262626] rounded-full p-3 shadow-[3px_3px_0px_#262626] hover:bg-[#ffefe5] transition-colors"
+                class="shrink-0 bg-white border-2 border-[#262626] rounded-full p-3 shadow-[3px_3px_0px_#262626] hover:bg-primary-tint transition-colors"
             >
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
@@ -198,7 +198,7 @@
             {{-- Next --}}
             <button
                 @click="next()"
-                class="shrink-0 bg-white border-2 border-[#262626] rounded-full p-3 shadow-[3px_3px_0px_#262626] hover:bg-[#ffefe5] transition-colors"
+                class="shrink-0 bg-white border-2 border-[#262626] rounded-full p-3 shadow-[3px_3px_0px_#262626] hover:bg-primary-tint transition-colors"
             >
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
             </button>
@@ -207,7 +207,7 @@
         {{-- Close --}}
         <button
             @click="closeLightbox()"
-            class="absolute top-4 right-4 bg-white border-2 border-[#262626] rounded-full p-2 shadow-[3px_3px_0px_#262626] hover:bg-[#ffefe5] transition-colors z-20"
+            class="absolute top-4 right-4 bg-white border-2 border-[#262626] rounded-full p-2 shadow-[3px_3px_0px_#262626] hover:bg-primary-tint transition-colors z-20"
         >
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>

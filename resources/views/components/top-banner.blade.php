@@ -1,7 +1,7 @@
 {{-- Top Banner: responsive admission strip --}}
 <div data-aos="fade-down"
-     class="bg-[#ffdecc] border-2 border-[#262626] border-solid flex gap-[14px] items-center justify-center overflow-hidden py-[14px] sm:py-[10px] relative rounded-[8px] w-full">
-    <p class="font-['Outfit'] font-medium text-[#262626] text-[20px] sm:text-[14px] leading-[1.5] text-center">
+     class="bg-primary border-2 border-[#262626] border-solid flex gap-[14px] items-center justify-center overflow-hidden py-[14px] sm:py-[10px] relative rounded-[8px] w-full">
+    <p class="font-['Outfit'] font-medium text-white text-[20px] sm:text-[14px] leading-[1.5] text-center">
         Pendaftaran Santri Baru Dibuka — Segera Amankan Tempat Anda
     </p>
     <div class="shrink-0 size-[30px] sm:size-[22px]">

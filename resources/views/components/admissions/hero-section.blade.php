@@ -13,7 +13,7 @@
                 Pondok Pesantren Tahfizh Baitul Qur'an Camba membuka pendaftaran untuk calon santri baru. Proses penerimaan kami dirancang sederhana, transparan, dan terbuka bagi semua yang bersungguh-sungguh ingin menghafal Al-Qur'an dan menuntut ilmu agama.
             </p>
             <div class="flex flex-col sm:flex-row gap-[16px] w-full lg:w-auto">
-                <a href="#proses-pendaftaran" class="bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] md:text-[18px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all">
+                <a href="#proses-pendaftaran" class="bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[16px] md:text-[18px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all">
                     Mulai Pendaftaran
                 </a>
                 <a href="/contact" class="bg-white border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] md:text-[18px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all">

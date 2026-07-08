@@ -47,9 +47,9 @@
             </div>
 
             {{-- Nomor pendaftaran --}}
-            <div class="bg-[#fff5f0] border-2 border-[#262626] rounded-[10px] px-[28px] py-[18px] flex flex-col gap-[4px] shadow-[3px_3px_0px_#262626]">
+            <div class="bg-primary-wash border-2 border-[#262626] rounded-[10px] px-[28px] py-[18px] flex flex-col gap-[4px] shadow-[3px_3px_0px_#262626]">
                 <p class="font-['Outfit'] font-medium text-[#555] text-[14px] leading-[1.5]">Nomor Pendaftaran Anda</p>
-                <p class="font-['Raleway'] font-bold text-[#ff8d4d] text-[26px] md:text-[32px] leading-[1.2]" x-text="noPendaftaran"></p>
+                <p class="font-['Raleway'] font-bold text-primary text-[26px] md:text-[32px] leading-[1.2]" x-text="noPendaftaran"></p>
             </div>
 
             <p class="font-['Outfit'] font-medium text-[#555] text-[15px] md:text-[16px] leading-[1.6]">
@@ -57,7 +57,7 @@
             </p>
 
             <a href="/"
-                class="bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] md:text-[18px] px-[36px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all inline-block">
+                class="bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] md:text-[18px] px-[36px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all inline-block">
                 Kembali ke Beranda
             </a>
         </div>
@@ -71,7 +71,7 @@
                 {{-- SECTION 1: DATA CALON SANTRI --}}
                 <div class="flex flex-col gap-[24px] md:gap-[30px]">
                     <div class="flex items-center gap-[14px]">
-                        <div class="bg-[#ff8d4d] border-2 border-[#262626] rounded-[8px] w-[40px] h-[40px] flex items-center justify-center shrink-0 shadow-[3px_3px_0px_#262626]">
+                        <div class="bg-primary border-2 border-[#262626] rounded-[8px] w-[40px] h-[40px] flex items-center justify-center shrink-0 shadow-[3px_3px_0px_#262626]">
                             <span class="font-['Raleway'] font-bold text-[#262626] text-[18px]">1</span>
                         </div>
                         <h3 class="font-['Raleway'] font-bold text-[#1a1a1a] text-[22px] md:text-[26px] leading-[1.3]">Data Calon Santri</h3>
@@ -82,7 +82,7 @@
                         <div class="md:col-span-2 flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Nama Lengkap <span class="text-red-500">*</span></label>
                             <input type="text" name="nama_lengkap" required placeholder="Masukkan nama lengkap santri"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                         </div>
 
                         {{-- Jenis Kelamin --}}
@@ -91,12 +91,12 @@
                             <div class="flex gap-[24px] md:gap-[32px]">
                                 <label class="flex items-center gap-[10px] cursor-pointer">
                                     <input type="radio" name="jenis_kelamin" value="putra" required
-                                        class="w-[20px] h-[20px] accent-[#ff8d4d] cursor-pointer">
+                                        class="w-[20px] h-[20px] accent-primary cursor-pointer">
                                     <span class="font-['Outfit'] font-medium text-[#262626] text-[15px] md:text-[17px]">Putra</span>
                                 </label>
                                 <label class="flex items-center gap-[10px] cursor-pointer">
                                     <input type="radio" name="jenis_kelamin" value="putri"
-                                        class="w-[20px] h-[20px] accent-[#ff8d4d] cursor-pointer">
+                                        class="w-[20px] h-[20px] accent-primary cursor-pointer">
                                     <span class="font-['Outfit'] font-medium text-[#262626] text-[15px] md:text-[17px]">Putri</span>
                                 </label>
                             </div>
@@ -106,42 +106,42 @@
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Tempat Lahir <span class="text-red-500">*</span></label>
                             <input type="text" name="tempat_lahir" required placeholder="Contoh: Makassar"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                         </div>
 
                         {{-- Tanggal Lahir --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Tanggal Lahir <span class="text-red-500">*</span></label>
                             <input type="date" name="tanggal_lahir" required
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                         </div>
 
                         {{-- Alamat Lengkap --}}
                         <div class="md:col-span-2 flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Alamat Lengkap <span class="text-red-500">*</span></label>
                             <textarea name="alamat" rows="3" required placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota, Provinsi"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors resize-none"></textarea>
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors resize-none"></textarea>
                         </div>
 
                         {{-- Asal Sekolah --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Asal Sekolah / Madrasah <span class="text-red-500">*</span></label>
                             <input type="text" name="asal_sekolah" required placeholder="Nama sekolah asal santri"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                         </div>
 
                         {{-- NIK Calon Santri --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">NIK Calon Santri <span class="text-red-500">*</span></label>
                             <input type="text" name="nik_santri" required placeholder="16 digit NIK sesuai KTP/KK"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                         </div>
 
                         {{-- No. HP Santri --}}
                         <div class="md:col-span-2 flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">No. HP Santri</label>
                             <input type="tel" name="hp_santri" placeholder="Kosongkan jika belum memiliki HP"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                         </div>
                     </div>
                 </div>
@@ -164,28 +164,28 @@
                         <div class="md:col-span-2 flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Nama Ayah <span class="text-red-500">*</span></label>
                             <input type="text" name="nama_ayah" required placeholder="Nama lengkap ayah"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                         </div>
 
                         {{-- No. HP Ayah --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">No. HP Ayah <span class="text-red-500">*</span></label>
                             <input type="tel" name="hp_ayah" required placeholder="Contoh: 0812xxxx"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                         </div>
 
                         {{-- Pekerjaan Ayah --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Pekerjaan Ayah <span class="text-red-500">*</span></label>
                             <input type="text" name="pekerjaan_ayah" required placeholder="Contoh: Wiraswasta, PNS"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                         </div>
 
                         {{-- Penghasilan Ayah --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Penghasilan Ayah <span class="text-red-500">*</span></label>
                             <select name="penghasilan_ayah" required
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors appearance-none cursor-pointer">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors appearance-none cursor-pointer">
                                 <option value="" disabled selected>-- Pilih Penghasilan --</option>
                                 <option value="lt1jt">&lt; Rp 1.000.000</option>
                                 <option value="1-2jt">Rp 1.000.000 &ndash; Rp 2.000.000</option>
@@ -215,28 +215,28 @@
                         <div class="md:col-span-2 flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Nama Ibu <span class="text-red-500">*</span></label>
                             <input type="text" name="nama_ibu" required placeholder="Nama lengkap ibu"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                         </div>
 
                         {{-- No. HP Ibu --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">No. HP Ibu <span class="text-red-500">*</span></label>
                             <input type="tel" name="hp_ibu" required placeholder="Contoh: 0812xxxx"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                         </div>
 
                         {{-- Pekerjaan Ibu --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Pekerjaan Ibu <span class="text-red-500">*</span></label>
                             <input type="text" name="pekerjaan_ibu" required placeholder="Contoh: Ibu Rumah Tangga, Guru"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                         </div>
 
                         {{-- Penghasilan Ibu --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Penghasilan Ibu <span class="text-red-500">*</span></label>
                             <select name="penghasilan_ibu" required
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors appearance-none cursor-pointer">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors appearance-none cursor-pointer">
                                 <option value="" disabled selected>-- Pilih Penghasilan --</option>
                                 <option value="lt1jt">&lt; Rp 1.000.000</option>
                                 <option value="1-2jt">Rp 1.000.000 &ndash; Rp 2.000.000</option>
@@ -268,12 +268,12 @@
                             <div class="flex gap-[24px] md:gap-[32px]">
                                 <label class="flex items-center gap-[10px] cursor-pointer">
                                     <input type="radio" name="tinggal_bersama" value="orang_tua" required
-                                        class="w-[20px] h-[20px] accent-[#ff8d4d] cursor-pointer">
+                                        class="w-[20px] h-[20px] accent-primary cursor-pointer">
                                     <span class="font-['Outfit'] font-medium text-[#262626] text-[15px] md:text-[17px]">Orang Tua</span>
                                 </label>
                                 <label class="flex items-center gap-[10px] cursor-pointer">
                                     <input type="radio" name="tinggal_bersama" value="wali"
-                                        class="w-[20px] h-[20px] accent-[#ff8d4d] cursor-pointer">
+                                        class="w-[20px] h-[20px] accent-primary cursor-pointer">
                                     <span class="font-['Outfit'] font-medium text-[#262626] text-[15px] md:text-[17px]">Wali</span>
                                 </label>
                             </div>
@@ -283,28 +283,28 @@
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Sebelum daftar pesantren, sudah pernah belajar mengaji sebelumnya? Di mana? Jelaskan. <span class="text-red-500">*</span></label>
                             <textarea name="riwayat_mengaji" rows="4" required placeholder="Ceritakan pengalaman belajar mengaji Anda..."
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors resize-none"></textarea>
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors resize-none"></textarea>
                         </div>
 
                         {{-- Hafalan Al-Quran --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Sudah punya Hafalan Al-Qur'an? Kalau sudah, berapa banyak? <span class="text-red-500">*</span></label>
                             <textarea name="hafalan_quran" rows="3" required placeholder="Contoh: Sudah hafal Juz 30, atau belum ada hafalan"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors resize-none"></textarea>
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors resize-none"></textarea>
                         </div>
 
                         {{-- Hobi --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Hobi</label>
                             <input type="text" name="hobi" placeholder="Tuliskan hobi Anda"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                         </div>
 
                         {{-- Prestasi Sekolah --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Tuliskan prestasi di sekolah sebelumnya, kalau tidak ada tulis 'Belum ada' <span class="text-red-500">*</span></label>
                             <textarea name="prestasi" rows="3" required placeholder="Contoh: Juara 1 lomba matematika tingkat kabupaten, atau Belum ada"
-                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors resize-none"></textarea>
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors resize-none"></textarea>
                         </div>
                     </div>
                 </div>
@@ -328,11 +328,11 @@
                         {{-- Foto Kartu Keluarga --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Foto Kartu Keluarga <span class="text-red-500">*</span></label>
-                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-[#ff8d4d] hover:bg-[#fff5f0] transition-colors group">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-[#ff8d4d] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-primary hover:bg-primary-wash transition-colors group">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-primary transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                                 </svg>
-                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-[#ff8d4d] transition-colors">Klik untuk upload foto KK</span>
+                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-primary transition-colors">Klik untuk upload foto KK</span>
                                 <input type="file" name="foto_kk" required accept=".jpg,.jpeg,.png,.pdf" class="hidden">
                             </label>
                         </div>
@@ -340,11 +340,11 @@
                         {{-- Foto Transkrip Nilai --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Foto Transkrip Nilai Ujian Akhir <span class="text-red-500">*</span></label>
-                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-[#ff8d4d] hover:bg-[#fff5f0] transition-colors group">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-[#ff8d4d] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-primary hover:bg-primary-wash transition-colors group">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-primary transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                                 </svg>
-                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-[#ff8d4d] transition-colors">Klik untuk upload transkrip nilai</span>
+                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-primary transition-colors">Klik untuk upload transkrip nilai</span>
                                 <input type="file" name="foto_transkrip" required accept=".jpg,.jpeg,.png,.pdf" class="hidden">
                             </label>
                         </div>
@@ -352,11 +352,11 @@
                         {{-- Rekaman Bacaan Surah Maryam --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Rekaman Bacaan Surah Maryam Ayat 1-5 <span class="text-red-500">*</span></label>
-                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-[#ff8d4d] hover:bg-[#fff5f0] transition-colors group">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-[#ff8d4d] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-primary hover:bg-primary-wash transition-colors group">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-primary transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                                 </svg>
-                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-[#ff8d4d] transition-colors">Upload file audio/video atau dokumen</span>
+                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-primary transition-colors">Upload file audio/video atau dokumen</span>
                                 <input type="file" name="rekaman_maryam" required accept=".mp3,.mp4,.m4a,.ogg,.wav,.pdf" class="hidden">
                             </label>
                         </div>
@@ -364,11 +364,11 @@
                         {{-- Foto Bersama Keluarga --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Foto Bersama Keluarga atau Wali <span class="text-red-500">*</span></label>
-                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-[#ff8d4d] hover:bg-[#fff5f0] transition-colors group">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-[#ff8d4d] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-primary hover:bg-primary-wash transition-colors group">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-primary transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                                 </svg>
-                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-[#ff8d4d] transition-colors">Klik untuk upload foto keluarga</span>
+                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-primary transition-colors">Klik untuk upload foto keluarga</span>
                                 <input type="file" name="foto_keluarga" required accept=".jpg,.jpeg,.png" class="hidden">
                             </label>
                         </div>
@@ -389,7 +389,7 @@
 
                     <div class="flex flex-col gap-[20px] md:gap-[24px]">
                         {{-- Info box --}}
-                        <div class="bg-[#fff5f0] border-2 border-[#262626] rounded-[10px] p-[20px] md:p-[24px] flex flex-col gap-[16px]">
+                        <div class="bg-primary-wash border-2 border-[#262626] rounded-[10px] p-[20px] md:p-[24px] flex flex-col gap-[16px]">
                             <h4 class="font-['Raleway'] font-bold text-[#1a1a1a] text-[18px] md:text-[20px] leading-[1.3]">Biaya Formulir Non Digital</h4>
                             <p class="font-['Outfit'] font-medium text-[#333] text-[15px] md:text-[16px] leading-[1.6]">
                                 Biaya formulir sebesar <strong class="text-[#262626]">Rp 200.000</strong> akan diberikan ketika tes offline di pesantren. Dapat dibayar melalui rekening berikut:
@@ -405,11 +405,11 @@
                         {{-- Upload Bukti Transfer --}}
                         <div class="flex flex-col gap-[8px]">
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Upload Bukti Transfer <span class="text-red-500">*</span></label>
-                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-[#ff8d4d] hover:bg-[#fff5f0] transition-colors group">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-[#ff8d4d] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-primary hover:bg-primary-wash transition-colors group">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-primary transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                                 </svg>
-                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-[#ff8d4d] transition-colors">Klik untuk upload bukti transfer</span>
+                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-primary transition-colors">Klik untuk upload bukti transfer</span>
                                 <input type="file" name="bukti_transfer" required accept=".jpg,.jpeg,.png,.pdf" class="hidden">
                             </label>
                         </div>
@@ -420,12 +420,12 @@
                             <div class="flex flex-col gap-[12px]">
                                 <label class="flex items-start gap-[10px] cursor-pointer">
                                     <input type="radio" name="konfirmasi_bayar" value="sudah" required
-                                        class="w-[20px] h-[20px] accent-[#ff8d4d] cursor-pointer mt-[2px] shrink-0">
+                                        class="w-[20px] h-[20px] accent-primary cursor-pointer mt-[2px] shrink-0">
                                     <span class="font-['Outfit'] font-medium text-[#262626] text-[15px] md:text-[17px] leading-[1.5]">Sudah &mdash; bukti transfer sudah diupload</span>
                                 </label>
                                 <label class="flex items-start gap-[10px] cursor-pointer">
                                     <input type="radio" name="konfirmasi_bayar" value="belum"
-                                        class="w-[20px] h-[20px] accent-[#ff8d4d] cursor-pointer mt-[2px] shrink-0">
+                                        class="w-[20px] h-[20px] accent-primary cursor-pointer mt-[2px] shrink-0">
                                     <span class="font-['Outfit'] font-medium text-[#262626] text-[15px] md:text-[17px] leading-[1.5]">Belum, akan dibayar ketika tes offline di pesantren</span>
                                 </label>
                             </div>
@@ -440,14 +440,14 @@
                 <div class="flex flex-col gap-[8px]">
                     <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Nama Pengisi Formulir <span class="text-red-500">*</span></label>
                     <input type="text" name="nama_pengisi" required placeholder="Nama lengkap Anda sebagai pengisi formulir ini"
-                        class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                        class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[17px] p-[14px] md:p-[18px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                 </div>
 
                 {{-- Checkbox Persetujuan --}}
                 <div class="flex flex-col gap-[10px]">
                     <label class="flex items-start gap-[12px] cursor-pointer">
                         <input type="checkbox" name="persetujuan" required
-                            class="w-[20px] h-[20px] accent-[#ff8d4d] cursor-pointer mt-[2px] shrink-0">
+                            class="w-[20px] h-[20px] accent-primary cursor-pointer mt-[2px] shrink-0">
                         <span class="font-['Outfit'] font-medium text-[#333] text-[14px] md:text-[16px] leading-[1.6]">
                             Saya menyatakan bahwa data yang saya isi adalah benar dan dapat dipertanggungjawabkan. Saya memahami bahwa data palsu dapat menyebabkan pembatalan pendaftaran.
                         </span>
@@ -456,7 +456,7 @@
 
                 {{-- Submit Button --}}
                 <button type="submit"
-                    class="bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] md:text-[20px] px-[40px] py-[16px] md:py-[20px] rounded-[8px] shadow-[4px_4px_0px_#262626] w-full hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all flex items-center justify-center gap-[12px]">
+                    class="bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] md:text-[20px] px-[40px] py-[16px] md:py-[20px] rounded-[8px] shadow-[4px_4px_0px_#262626] w-full hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all flex items-center justify-center gap-[12px]">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                     </svg>

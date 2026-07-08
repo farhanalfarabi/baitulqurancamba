@@ -67,7 +67,7 @@
             {{-- Info --}}
             <div class="flex flex-col gap-[8px]">
                 <h3 class="font-['Raleway'] font-bold text-[#1a1a1a] text-[20px] md:text-[22px] leading-[1.3]">{{ $teacher['name'] }}</h3>
-                <p class="font-['Outfit'] font-semibold text-[#ff8d4d] text-[14px] md:text-[16px] leading-[1.5]">{{ $teacher['role'] }}</p>
+                <p class="font-['Outfit'] font-semibold text-primary text-[14px] md:text-[16px] leading-[1.5]">{{ $teacher['role'] }}</p>
                 <p class="font-['Outfit'] font-medium text-[#4c4c4d] text-[13px] md:text-[14px] leading-[1.5] italic">{{ $teacher['degree'] }}</p>
             </div>
             <hr class="border-[#e5e5e5] border-t">

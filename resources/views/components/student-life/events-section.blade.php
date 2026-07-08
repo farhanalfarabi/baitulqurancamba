@@ -72,7 +72,7 @@
                             {!! $event['icon'] !!}
                         </svg>
                     </div>
-                    <span class="bg-[#fff5f0] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[12px] md:text-[13px] px-[10px] py-[4px] rounded-[6px] whitespace-nowrap self-start">{{ $event['date'] }}</span>
+                    <span class="bg-primary-wash border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[12px] md:text-[13px] px-[10px] py-[4px] rounded-[6px] whitespace-nowrap self-start">{{ $event['date'] }}</span>
                 </div>
                 <div class="flex flex-col gap-[8px]">
                     <h3 class="font-['Raleway'] font-bold text-[#1a1a1a] text-[18px] md:text-[20px] leading-[1.3]">{{ $event['title'] }}</h3>

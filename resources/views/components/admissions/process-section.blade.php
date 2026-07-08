@@ -55,12 +55,12 @@
         @endforeach
     </div>
 
-    <div class="bg-[#ffefe5] border-2 border-[#262626] flex flex-col md:flex-row items-center justify-between gap-[24px] p-[30px] md:p-[50px] rounded-[12px] shadow-[4px_4px_0px_#262626] w-full">
+    <div class="bg-primary-tint border-2 border-[#262626] flex flex-col md:flex-row items-center justify-between gap-[24px] p-[30px] md:p-[50px] rounded-[12px] shadow-[4px_4px_0px_#262626] w-full">
         <div class="flex flex-col gap-[10px]">
             <h3 class="font-['Raleway'] font-bold text-[#1a1a1a] text-[24px] md:text-[32px] leading-[1.3] text-center md:text-left">Siap Mendaftar?</h3>
             <p class="font-['Outfit'] font-medium text-[#333] text-[16px] md:text-[18px] leading-[1.5] text-center md:text-left">Mulai perjalanan santri bersama Baitul Qur'an Camba sekarang.</p>
         </div>
-        <a href="/contact" class="bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] md:text-[18px] px-[40px] py-[16px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center whitespace-nowrap hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all shrink-0">
+        <a href="/contact" class="bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] md:text-[18px] px-[40px] py-[16px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center whitespace-nowrap hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all shrink-0">
             Daftar Sekarang
         </a>
     </div>

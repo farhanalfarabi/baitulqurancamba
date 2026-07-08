@@ -12,7 +12,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#fff5f0] min-h-screen">
+<body class="bg-primary-wash min-h-screen">
 
     <div class="max-w-[1820px] mx-auto px-[20px] md:px-[30px] pb-[100px]">
 

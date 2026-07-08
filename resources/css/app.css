@@ -7,6 +7,18 @@
 @theme {
     --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
     --font-raleway: 'Raleway', ui-sans-serif, system-ui, sans-serif;
+
+    /* =====================
+       Brand color palette — edit these 5 lines to change the whole theme
+       ===================== */
+    --color-primary:      #1a5c2e;
+    --color-primary-dark: #164d26;
+    --color-primary-tint: #e8f5ed;
+    --color-primary-pale: #b8ddc5;
+    --color-primary-wash: #f0faf3;
+
+    /* RGB helper for rgba() usage */
+    --color-primary-rgb: 26 92 46;
 }
 
 /* =====================
@@ -103,8 +115,8 @@ body {
    Pulse badge
    ===================== */
 @keyframes pulseBadge {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 141, 77, 0.4); }
-    50%       { box-shadow: 0 0 0 8px rgba(255, 141, 77, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(26, 92, 46, 0.4); }
+    50%       { box-shadow: 0 0 0 8px rgba(26, 92, 46, 0); }
 }
 
 .badge-pulse {
@@ -123,8 +135,8 @@ body {
    Input focus glow
    ===================== */
 input:focus, textarea:focus, select:focus {
-    box-shadow: 0 0 0 3px rgba(255,141,77,0.25);
-    border-color: #ff8d4d !important;
+    box-shadow: 0 0 0 3px rgba(26, 92, 46, 0.25);
+    border-color: #1a5c2e !important;
     outline: none;
 }
 

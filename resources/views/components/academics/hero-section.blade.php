@@ -7,7 +7,7 @@
                 <p class="font-['Outfit'] font-medium text-[#333] text-[14px] leading-[1.5] whitespace-nowrap">Program Akademik</p>
             </div>
             <h1 class="font-['Raleway'] font-bold text-[#1a1a1a] text-[38px] md:text-[48px] xl:text-[64px] leading-[1.2]">
-                Pendidikan Formal <span class="text-[#ff8d4d]">Berkualitas & Bersertifikat</span>
+                Pendidikan Formal <span class="text-primary">Berkualitas & Bersertifikat</span>
             </h1>
             <p class="font-['Outfit'] font-medium text-[#333] text-[16px] md:text-[18px] leading-[1.6]">
                 Pondok Pesantren Tahfizh Baitul Qur'an Camba menyelenggarakan pendidikan formal yang sah secara hukum dan terjamin legalitasnya, dengan kewenangan penuh untuk menerbitkan ijazah resmi setara SMP dan SMA.
@@ -16,7 +16,7 @@
                 Kualitas ini ditopang oleh tenaga pendidik yang sangat mumpuni — perpaduan asatiz dan ustazaat ahli syariah dan tahfizh yang bersanad (lulusan IAI Stiba dan Pesantren Da'i Ar-Rahman Qur'anic College Bogor) dengan pendidik profesional umum lulusan UNM, UMI, dan UPRI. Komposisi ini menjamin santri menerima kurikulum holistik yang memadukan keunggulan ilmu agama, tahfizh, dan pengetahuan umum.
             </p>
             <div class="flex flex-col sm:flex-row gap-[16px] w-full md:w-auto">
-                <a href="/admissions" class="bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] md:text-[18px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all">
+                <a href="/admissions" class="bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[16px] md:text-[18px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all">
                     Daftar Sekarang
                 </a>
                 <a href="/contact" class="bg-white border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] md:text-[18px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all">

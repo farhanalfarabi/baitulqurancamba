@@ -7,13 +7,13 @@
                 <p class="font-['Outfit'] font-medium text-[#333] text-[14px] leading-[1.5] whitespace-nowrap">Kehidupan Santri</p>
             </div>
             <h1 class="font-['Raleway'] font-bold text-[#1a1a1a] text-[38px] md:text-[48px] xl:text-[64px] leading-[1.2]">
-                Belajar, Berkembang, dan <span class="text-[#ff8d4d]">Berkarakter</span>
+                Belajar, Berkembang, dan <span class="text-primary">Berkarakter</span>
             </h1>
             <p class="font-['Outfit'] font-medium text-[#333] text-[16px] md:text-[20px] leading-[1.5]">
                 Kehidupan santri di Pondok Pesantren Tahfizh Baitul Qur'an Camba tidak hanya berfokus pada hafalan dan akademik — melainkan juga pada pembentukan karakter, pengembangan bakat, dan persiapan menjadi generasi dakwah yang siap mengabdi kepada umat.
             </p>
             <div class="flex flex-col sm:flex-row gap-[16px] w-full lg:w-auto">
-                <a href="#aktivitas" class="bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] md:text-[18px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all">
+                <a href="#aktivitas" class="bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[16px] md:text-[18px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all">
                     Lihat Aktivitas
                 </a>
                 <a href="#kegiatan" class="bg-white border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] md:text-[18px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all">

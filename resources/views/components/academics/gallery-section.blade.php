@@ -22,7 +22,7 @@
         ] as $tab)
         <button
             @click="activeTab = '{{ $tab['id'] }}'"
-            :class="activeTab === '{{ $tab['id'] }}' ? 'bg-[#ff8d4d] border-[#262626]' : 'bg-white border-[#262626] hover:bg-[#ffefe5]'"
+            :class="activeTab === '{{ $tab['id'] }}' ? 'bg-primary border-[#262626]' : 'bg-white border-[#262626] hover:bg-primary-tint'"
             class="border-2 font-['Outfit'] font-medium text-[#262626] text-[14px] md:text-[16px] px-[16px] md:px-[24px] py-[10px] md:py-[12px] rounded-[8px] transition-colors">
             {{ $tab['label'] }}
         </button>

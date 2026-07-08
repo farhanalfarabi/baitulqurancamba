@@ -14,7 +14,7 @@ $currentPath = request()->getPathInfo();
 
 <nav id="main-navbar" class="navbar-sticky bg-white border-2 border-[#262626] border-solid flex items-center justify-between overflow-hidden relative rounded-[12px] w-full">
     {{-- Logo --}}
-    <a href="/" class="bg-[#ff8d4d] border-r-2 border-[#262626] border-solid flex items-center gap-[10px] px-[24px] py-[20px] lg:px-[24px] lg:py-[20px] md:px-[20px] md:py-[16px] shrink-0">
+    <a href="/" class="bg-primary border-r-2 border-[#262626] border-solid flex items-center gap-[10px] px-[24px] py-[20px] lg:px-[24px] lg:py-[20px] md:px-[20px] md:py-[16px] shrink-0">
         <img src="{{ asset('images/logo.png') }}" alt="Logo Baitul Qur'an Camba" class="h-8 w-8 object-contain shrink-0">
         <span class="font-['Raleway'] font-bold text-white text-[24px] md:text-[20px] sm:text-[18px] leading-none tracking-tight whitespace-nowrap">
             Baitul Qur'an Camba
@@ -26,21 +26,21 @@ $currentPath = request()->getPathInfo();
         @foreach($navLinks as $item)
             @php
                 $isActive = $currentPath === $item['route'];
-                $activeBg = $isActive ? 'bg-[#ffefe5]' : $item['bg'];
+                $activeBg = $isActive ? 'bg-primary-tint' : $item['bg'];
             @endphp
             <a href="{{ $item['route'] }}"
-               class="{{ $activeBg }} border-l-2 border-[#262626] border-solid flex items-center px-[34px] lg:px-[30px] py-[20px] lg:py-[16px] font-['Outfit'] font-medium text-[#262626] text-[20px] lg:text-[16px] leading-[1.5] whitespace-nowrap hover:bg-[#ffefe5] transition-colors">
+               class="{{ $activeBg }} border-l-2 border-[#262626] border-solid flex items-center px-[34px] lg:px-[30px] py-[20px] lg:py-[16px] font-['Outfit'] font-medium text-[#262626] text-[20px] lg:text-[16px] leading-[1.5] whitespace-nowrap hover:bg-primary-tint transition-colors">
                 {{ $item['label'] }}
             </a>
         @endforeach
         <a href="/daftar"
-           class="{{ $currentPath === '/daftar' ? 'bg-[#e07a3a]' : 'bg-[#ff8d4d]' }} border-l-2 border-[#262626] border-solid flex items-center px-[34px] lg:px-[30px] py-[20px] lg:py-[16px] font-['Outfit'] font-semibold text-[#262626] text-[20px] lg:text-[16px] leading-[1.5] whitespace-nowrap hover:bg-[#e07a3a] transition-colors">
+           class="{{ $currentPath === '/daftar' ? 'bg-primary-dark' : 'bg-primary' }} border-l-2 border-[#262626] border-solid flex items-center self-stretch px-[34px] lg:px-[30px] font-['Outfit'] font-semibold text-white text-[20px] lg:text-[16px] leading-[1.5] whitespace-nowrap hover:bg-primary-dark transition-colors">
             Daftar
         </a>
     </div>
 
     {{-- Mobile Hamburger Button --}}
-    <div class="md:hidden bg-[#ffefe5] border-l-2 border-[#262626] border-solid flex items-center justify-center px-[20px] py-[16px]">
+    <div class="md:hidden bg-primary-tint border-l-2 border-[#262626] border-solid flex items-center justify-center px-[20px] py-[16px]">
         <button id="mobile-menu-btn" aria-label="Toggle menu" class="flex flex-col gap-[5px]">
             <span class="block w-[28px] h-[2px] bg-[#262626] rounded transition-all"></span>
             <span class="block w-[28px] h-[2px] bg-[#262626] rounded transition-all"></span>
@@ -54,15 +54,15 @@ $currentPath = request()->getPathInfo();
     @foreach($navLinks as $item)
         @php
             $isActive = $currentPath === $item['route'];
-            $activeBg = $isActive ? 'bg-[#ffefe5]' : $item['bg'];
+            $activeBg = $isActive ? 'bg-primary-tint' : $item['bg'];
         @endphp
         <a href="{{ $item['route'] }}"
-           class="{{ $activeBg }} border-b-2 border-[#262626] border-solid flex items-center px-[24px] py-[16px] font-['Outfit'] font-medium text-[#262626] text-[16px] leading-[1.5] hover:bg-[#ffefe5] transition-colors">
+           class="{{ $activeBg }} border-b-2 border-[#262626] border-solid flex items-center px-[24px] py-[16px] font-['Outfit'] font-medium text-[#262626] text-[16px] leading-[1.5] hover:bg-primary-tint transition-colors">
             {{ $item['label'] }}
         </a>
     @endforeach
     <a href="/daftar"
-       class="{{ $currentPath === '/daftar' ? 'bg-[#e07a3a]' : 'bg-[#ff8d4d]' }} border-b-2 border-[#262626] border-solid flex items-center px-[24px] py-[16px] font-['Outfit'] font-semibold text-[#262626] text-[16px] leading-[1.5] hover:bg-[#e07a3a] transition-colors">
+       class="{{ $currentPath === '/daftar' ? 'bg-primary-dark' : 'bg-primary' }} border-b-2 border-[#262626] border-solid flex items-center px-[24px] py-[16px] font-['Outfit'] font-semibold text-white text-[16px] leading-[1.5] hover:bg-primary-dark transition-colors">
         Daftar Sekarang
     </a>
 </div>

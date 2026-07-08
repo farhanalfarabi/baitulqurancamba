@@ -44,11 +44,11 @@
             <div class="flex flex-col gap-[10px] md:gap-[12px]">
                 <div class="flex items-center justify-between gap-[10px]">
                     <h3 class="font-['Raleway'] font-bold text-[#1a1a1a] text-[22px] md:text-[28px] leading-[1.3]">{{ $program['level'] }}</h3>
-                    <span class="bg-[#fff5f0] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[14px] md:text-[16px] px-[10px] md:px-[12px] py-[4px] md:py-[6px] rounded-[6px] shrink-0">{{ $program['age'] }}</span>
+                    <span class="bg-primary-wash border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[14px] md:text-[16px] px-[10px] md:px-[12px] py-[4px] md:py-[6px] rounded-[6px] shrink-0">{{ $program['age'] }}</span>
                 </div>
                 <p class="font-['Outfit'] font-medium text-[#4c4c4d] text-[16px] md:text-[20px] leading-[1.5]">{{ $program['desc'] }}</p>
             </div>
-            <a href="/academics" class="btn-press bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] md:text-[18px] px-[24px] md:px-[30px] py-[12px] md:py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center mt-auto">
+            <a href="/academics" class="btn-press bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[16px] md:text-[18px] px-[24px] md:px-[30px] py-[12px] md:py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center mt-auto">
                 Lihat Detail
             </a>
         </div>

@@ -63,8 +63,8 @@
             </div>
             <div class="flex flex-col gap-[8px]">
                 <h3 class="font-['Raleway'] font-bold text-[#1a1a1a] text-[18px] md:text-[22px] leading-[1.3]">{{ $award['title'] }}</h3>
-                <p class="font-['Outfit'] font-medium text-[#ff8d4d] text-[14px] md:text-[16px] leading-[1.5]">{{ $award['org'] }}</p>
-                <div class="bg-[#fff5f0] border-2 border-[#262626] flex items-center justify-center px-[12px] py-[4px] rounded-[6px] w-fit">
+                <p class="font-['Outfit'] font-medium text-primary text-[14px] md:text-[16px] leading-[1.5]">{{ $award['org'] }}</p>
+                <div class="bg-primary-wash border-2 border-[#262626] flex items-center justify-center px-[12px] py-[4px] rounded-[6px] w-fit">
                     <p class="font-['Outfit'] font-semibold text-[#262626] text-[14px] leading-[1.5]">{{ $award['year'] }}</p>
                 </div>
             </div>

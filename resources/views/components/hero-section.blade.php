@@ -4,7 +4,7 @@
 
         {{-- Image Container --}}
         <div data-aos="fade-right"
-            class="bg-[#ffbe99] w-full md:flex-1 h-[410px] md:h-[663px] xl:h-[785px] relative rounded-[12px] overflow-hidden border-2 border-[#262626] float-anim">
+            class="bg-primary-pale w-full md:flex-1 h-[410px] md:h-[663px] xl:h-[785px] relative rounded-[12px] overflow-hidden border-2 border-[#262626] float-anim">
             <img src="{{ asset('images/hero-bqc.png') }}" alt="Pondok Pesantren Tahfizh Baitul Qur'an Camba"
                 class="absolute inset-0 w-full h-full object-cover" />
         </div>
@@ -25,7 +25,7 @@
             <h1
                 class="font-['Raleway'] font-extrabold text-[#1a1a1a] text-[30px] md:text-[40px] xl:text-[64px] leading-[1.2]">
                 Pondok Pesantren Tahfizh
-                <span class="text-[#ff8d4d]">Baitul Qur'an Camba</span>
+                <span class="text-primary">Baitul Qur'an Camba</span>
             </h1>
 
             <p class="font-['Outfit'] font-medium text-[#333] text-[16px] md:text-[18px] leading-[1.7]">
@@ -37,11 +37,11 @@
             {{-- CTA Buttons desktop/laptop --}}
             <div class="hidden md:flex gap-[20px] items-center flex-wrap">
                 <a href="/academics"
-                    class="btn-press bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] lg:text-[20px] px-[30px] lg:px-[40px] py-[14px] lg:py-[16px] rounded-[8px] shadow-[4px_4px_0px_#262626]">
+                    class="btn-press bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[16px] lg:text-[20px] px-[30px] lg:px-[40px] py-[14px] lg:py-[16px] rounded-[8px] shadow-[4px_4px_0px_#262626]">
                     Lihat Program
                 </a>
                 <a href="/daftar"
-                    class="btn-press bg-[#262626] border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[16px] lg:text-[20px] px-[30px] lg:px-[40px] py-[14px] lg:py-[16px] rounded-[8px] shadow-[4px_4px_0px_#ff8d4d]">
+                    class="btn-press bg-[#262626] border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[16px] lg:text-[20px] px-[30px] lg:px-[40px] py-[14px] lg:py-[16px] rounded-[8px] shadow-[4px_4px_0px_var(--color-primary)]">
                     Daftar Sekarang
                 </a>
                 <a href="/contact"
@@ -65,7 +65,7 @@
 
             {{-- Mobile Stats --}}
             <div
-                class="md:hidden bg-[#ffefe5] border-2 border-[#262626] flex flex-col gap-[20px] items-center p-[40px] rounded-[10px] shadow-[4px_4px_0px_1px_#ffbe99] w-full">
+                class="md:hidden bg-primary-tint border-2 border-[#262626] flex flex-col gap-[20px] items-center p-[40px] rounded-[10px] shadow-[4px_4px_0px_1px_var(--color-primary-pale)] w-full">
                 @foreach ([['number' => '+100', 'label' => 'Santri Alumni'], ['number' => '2016', 'label' => 'Tahun Berdiri'], ['number' => '+10', 'label' => 'Tenaga Pendidik']] as $i => $stat)
                     <div class="flex flex-col items-center text-center w-full">
                         <p
@@ -83,7 +83,7 @@
             {{-- Mobile CTA --}}
             <div class="md:hidden flex flex-col gap-[14px] w-full">
                 <a href="/academics"
-                    class="btn-press bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center w-full">
+                    class="btn-press bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[16px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center w-full">
                     Lihat Program
                 </a>
                 <a href="/contact"

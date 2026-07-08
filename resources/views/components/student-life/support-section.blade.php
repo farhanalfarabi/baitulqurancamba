@@ -48,7 +48,7 @@
         </div>
 
         {{-- CTA Card --}}
-        <div class="bg-[#ffefe5] border-2 border-[#262626] flex flex-col gap-[24px] md:gap-[30px] p-[24px] md:p-[50px] rounded-[12px] lg:w-[400px] xl:w-[480px] shadow-[4px_4px_0px_#262626] justify-center">
+        <div class="bg-primary-tint border-2 border-[#262626] flex flex-col gap-[24px] md:gap-[30px] p-[24px] md:p-[50px] rounded-[12px] lg:w-[400px] xl:w-[480px] shadow-[4px_4px_0px_#262626] justify-center">
             <div class="border-2 border-[#262626] rounded-[12px] overflow-hidden h-[160px] md:h-[180px]">
                 <img src="{{ asset('images/pondok/tarbiah-2.jpg') }}" alt="Pembinaan Santri" class="w-full h-full object-cover">
             </div>
@@ -61,7 +61,7 @@
             <div class="flex flex-col gap-[12px]">
                 @foreach(['Pembimbing berdedikasi penuh', 'Pemantauan perkembangan berkala', 'Lingkungan islami yang aman', 'Komunikasi terbuka dengan wali'] as $item)
                 <div class="flex gap-[10px] items-center">
-                    <div class="bg-[#ff8d4d] border-2 border-[#262626] flex items-center justify-center size-[26px] rounded-[6px] shrink-0">
+                    <div class="bg-primary border-2 border-[#262626] flex items-center justify-center size-[26px] rounded-[6px] shrink-0">
                         <svg class="size-[12px]" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M20 6L9 17l-5-5"/>
                         </svg>
@@ -70,7 +70,7 @@
                 </div>
                 @endforeach
             </div>
-            <a href="/admissions" class="bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[15px] md:text-[16px] px-[24px] py-[12px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all">
+            <a href="/admissions" class="bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[15px] md:text-[16px] px-[24px] py-[12px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all">
                 Daftar Sekarang
             </a>
         </div>

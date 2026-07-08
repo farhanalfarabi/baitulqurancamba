@@ -27,17 +27,17 @@
 
         {{-- Info Card --}}
         <div class="bg-white border-2 border-[#262626] flex flex-col gap-[24px] p-[30px] md:p-[40px] rounded-[12px] shadow-[4px_4px_0px_#262626] lg:w-[380px] xl:w-[420px]">
-            <div class="bg-[#ff8d4d] border-2 border-[#262626] flex items-center justify-center p-[16px] rounded-[12px] w-fit text-[32px]">
+            <div class="bg-primary border-2 border-[#262626] flex items-center justify-center p-[16px] rounded-[12px] w-fit text-[32px]">
                 🕌
             </div>
             <div class="flex flex-col gap-[8px]">
                 <h3 class="font-['Raleway'] font-bold text-[#1a1a1a] text-[22px] md:text-[26px] leading-[1.3]">Baitul Qur'an Camba</h3>
-                <p class="font-['Outfit'] font-medium text-[#ff8d4d] text-[14px] leading-[1.5]">Pondok Pesantren Tahfizh</p>
+                <p class="font-['Outfit'] font-medium text-primary text-[14px] leading-[1.5]">Pondok Pesantren Tahfizh</p>
             </div>
             <div class="flex flex-col gap-[16px]">
                 {{-- Alamat --}}
                 <div class="flex gap-[12px] items-start">
-                    <div class="bg-[#fff5f0] border-2 border-[#262626] flex items-center justify-center p-[8px] rounded-[8px] shrink-0 mt-[2px]">
+                    <div class="bg-primary-wash border-2 border-[#262626] flex items-center justify-center p-[8px] rounded-[8px] shrink-0 mt-[2px]">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                         </svg>
@@ -46,16 +46,16 @@
                 </div>
                 {{-- Telepon --}}
                 <div class="flex gap-[12px] items-center">
-                    <div class="bg-[#fff5f0] border-2 border-[#262626] flex items-center justify-center p-[8px] rounded-[8px] shrink-0">
+                    <div class="bg-primary-wash border-2 border-[#262626] flex items-center justify-center p-[8px] rounded-[8px] shrink-0">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                         </svg>
                     </div>
-                    <a href="tel:082124880061" class="font-['Outfit'] font-medium text-[#333] text-[14px] md:text-[15px] hover:text-[#ff8d4d] transition-colors">082124880061</a>
+                    <a href="tel:082124880061" class="font-['Outfit'] font-medium text-[#333] text-[14px] md:text-[15px] hover:text-primary transition-colors">082124880061</a>
                 </div>
                 {{-- Email --}}
                 <div class="flex gap-[12px] items-center">
-                    <div class="bg-[#fff5f0] border-2 border-[#262626] flex items-center justify-center p-[8px] rounded-[8px] shrink-0">
+                    <div class="bg-primary-wash border-2 border-[#262626] flex items-center justify-center p-[8px] rounded-[8px] shrink-0">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
@@ -66,7 +66,7 @@
             <a
                 href="https://www.google.com/maps?ll=-4.91386,119.846567&z=14&t=m&hl=id-ID&gl=US&mapclient=embed&cid=18223465136188456557"
                 target="_blank"
-                class="bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[15px] px-[24px] py-[12px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all"
+                class="bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[15px] px-[24px] py-[12px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all"
             >
                 Buka di Google Maps
             </a>

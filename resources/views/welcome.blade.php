@@ -17,7 +17,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 
-<body class="bg-[#fff5f0] min-h-screen">
+<body class="bg-primary-wash min-h-screen">
 
     {{-- Page wrapper --}}
     <div class="max-w-[1820px] mx-auto px-[30px] pb-[100px]">

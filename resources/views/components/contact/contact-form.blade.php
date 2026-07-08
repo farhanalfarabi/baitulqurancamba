@@ -88,21 +88,21 @@
                     <div class="flex flex-col gap-[10px] md:gap-[14px]">
                         <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[16px] md:text-[20px] leading-[1.5]">Nama Orang Tua / Wali</label>
                         <input type="text" placeholder="Masukkan nama orang tua / wali"
-                            class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[16px] md:text-[18px] p-[16px] md:p-[24px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                            class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[16px] md:text-[18px] p-[16px] md:p-[24px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                     </div>
 
                     {{-- Nomor HP --}}
                     <div class="flex flex-col gap-[10px] md:gap-[14px]">
                         <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[16px] md:text-[20px] leading-[1.5]">Nomor Telepon / WhatsApp</label>
                         <input type="tel" placeholder="Masukkan nomor telepon / WhatsApp"
-                            class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[16px] md:text-[18px] p-[16px] md:p-[24px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
+                            class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[16px] md:text-[18px] p-[16px] md:p-[24px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
                     </div>
 
                     {{-- Program yang Diminati --}}
                     <div class="flex flex-col gap-[10px] md:gap-[14px]">
                         <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[16px] md:text-[20px] leading-[1.5]">Program yang Diminati</label>
                         <div class="relative">
-                            <select class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[16px] md:text-[18px] p-[16px] md:p-[24px] rounded-[8px] w-full appearance-none focus:outline-none focus:border-[#ff8d4d] transition-colors cursor-pointer">
+                            <select class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[16px] md:text-[18px] p-[16px] md:p-[24px] rounded-[8px] w-full appearance-none focus:outline-none focus:border-primary transition-colors cursor-pointer">
                                 <option value="" disabled selected>Pilih program</option>
                                 <option value="wustha">Wustha (Setara SMP)</option>
                                 <option value="ulya">Ulya (Setara SMA)</option>
@@ -120,12 +120,12 @@
                     <div class="flex flex-col gap-[10px] md:gap-[14px]">
                         <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[16px] md:text-[20px] leading-[1.5]">Pesan / Pertanyaan</label>
                         <textarea rows="5" placeholder="Tuliskan pertanyaan atau pesan Anda di sini..."
-                            class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[16px] md:text-[18px] p-[16px] md:p-[24px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors resize-none"></textarea>
+                            class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[16px] md:text-[18px] p-[16px] md:p-[24px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors resize-none"></textarea>
                     </div>
 
                     {{-- Submit --}}
                     <button type="submit"
-                        class="bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] md:text-[20px] px-[40px] py-[16px] md:py-[20px] rounded-[8px] shadow-[4px_4px_0px_#262626] w-full hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all">
+                        class="bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[16px] md:text-[20px] px-[40px] py-[16px] md:py-[20px] rounded-[8px] shadow-[4px_4px_0px_#262626] w-full hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all">
                         Kirim Pesan
                     </button>
                 </form>

@@ -36,11 +36,11 @@
                 <button
                     @click="open = !open"
                     class="w-full flex items-center justify-between gap-[16px] px-[24px] md:px-[30px] py-[20px] md:py-[24px] text-left cursor-pointer"
-                    :class="open ? 'bg-[#ffefe5]' : 'bg-white hover:bg-[#fff8f5]'"
+                    :class="open ? 'bg-primary-tint' : 'bg-white hover:bg-[#fff8f5]'"
                 >
                     <span class="font-['Outfit'] font-semibold text-[#262626] text-[15px] md:text-[18px] leading-[1.5]">{{ $item['q'] }}</span>
-                    <div class="bg-[#fff5f0] border-2 border-[#262626] flex items-center justify-center p-[6px] rounded-[6px] shrink-0 transition-transform duration-200"
-                         :class="open ? 'rotate-45 bg-[#ff8d4d]' : ''">
+                    <div class="bg-primary-wash border-2 border-[#262626] flex items-center justify-center p-[6px] rounded-[6px] shrink-0 transition-transform duration-200"
+                         :class="open ? 'rotate-45 bg-primary' : ''">
                         <svg class="size-[18px] md:size-[20px]" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 5V19M5 12H19"/>
                         </svg>
@@ -85,11 +85,11 @@
                 <button
                     @click="open = !open"
                     class="w-full flex items-center justify-between gap-[16px] px-[24px] md:px-[30px] py-[20px] md:py-[24px] text-left cursor-pointer"
-                    :class="open ? 'bg-[#ffefe5]' : 'bg-white hover:bg-[#fff8f5]'"
+                    :class="open ? 'bg-primary-tint' : 'bg-white hover:bg-[#fff8f5]'"
                 >
                     <span class="font-['Outfit'] font-semibold text-[#262626] text-[15px] md:text-[18px] leading-[1.5]">{{ $item['q'] }}</span>
-                    <div class="bg-[#fff5f0] border-2 border-[#262626] flex items-center justify-center p-[6px] rounded-[6px] shrink-0 transition-transform duration-200"
-                         :class="open ? 'rotate-45 bg-[#ff8d4d]' : ''">
+                    <div class="bg-primary-wash border-2 border-[#262626] flex items-center justify-center p-[6px] rounded-[6px] shrink-0 transition-transform duration-200"
+                         :class="open ? 'rotate-45 bg-primary' : ''">
                         <svg class="size-[18px] md:size-[20px]" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 5V19M5 12H19"/>
                         </svg>

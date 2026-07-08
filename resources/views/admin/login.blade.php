@@ -12,13 +12,13 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="bg-[#fff5f0] min-h-screen flex items-center justify-center px-[20px] py-[40px]">
+<body class="bg-primary-wash min-h-screen flex items-center justify-center px-[20px] py-[40px]">
 
     <div class="w-full max-w-[480px] flex flex-col gap-[32px]">
 
         {{-- Logo / Brand --}}
         <div class="flex flex-col items-center gap-[12px] text-center">
-            <div class="bg-[#ff8d4d] border-2 border-[#262626] rounded-[12px] w-[64px] h-[64px] flex items-center justify-center shadow-[4px_4px_0px_#262626]">
+            <div class="bg-primary border-2 border-[#262626] rounded-[12px] w-[64px] h-[64px] flex items-center justify-center shadow-[4px_4px_0px_#262626]">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-[34px] h-[34px] text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                 </svg>
@@ -71,7 +71,7 @@
                         autocomplete="email"
                         value="{{ old('email') }}"
                         placeholder="admin@baitulquran.com"
-                        class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[16px] p-[14px] md:p-[16px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors @error('email') border-red-500 @enderror"
+                        class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[16px] p-[14px] md:p-[16px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors @error('email') border-red-500 @enderror"
                     >
                     @error('email')
                     <p class="font-['Outfit'] font-medium text-red-500 text-[13px] leading-[1.4]">{{ $message }}</p>
@@ -89,7 +89,7 @@
                             required
                             autocomplete="current-password"
                             placeholder="Masukkan password"
-                            class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[16px] p-[14px] md:p-[16px] pr-[50px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors @error('password') border-red-500 @enderror"
+                            class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[15px] md:text-[16px] p-[14px] md:p-[16px] pr-[50px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors @error('password') border-red-500 @enderror"
                         >
                         <button
                             type="button"
@@ -117,7 +117,7 @@
                         id="remember"
                         type="checkbox"
                         name="remember"
-                        class="w-[18px] h-[18px] accent-[#ff8d4d] cursor-pointer"
+                        class="w-[18px] h-[18px] accent-primary cursor-pointer"
                     >
                     <label for="remember" class="font-['Outfit'] font-medium text-[#555] text-[14px] md:text-[15px] leading-[1.5] cursor-pointer">Ingat saya</label>
                 </div>
@@ -125,7 +125,7 @@
                 {{-- Submit --}}
                 <button
                     type="submit"
-                    class="bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[15px] md:text-[17px] px-[40px] py-[14px] md:py-[16px] rounded-[8px] shadow-[4px_4px_0px_#262626] w-full hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all flex items-center justify-center gap-[10px] mt-[4px]"
+                    class="bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[15px] md:text-[17px] px-[40px] py-[14px] md:py-[16px] rounded-[8px] shadow-[4px_4px_0px_#262626] w-full hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all flex items-center justify-center gap-[10px] mt-[4px]"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
@@ -137,7 +137,7 @@
 
         {{-- Back to site --}}
         <div class="text-center">
-            <a href="/" class="font-['Outfit'] font-medium text-[#59595a] text-[14px] hover:text-[#ff8d4d] transition-colors inline-flex items-center gap-[6px]">
+            <a href="/" class="font-['Outfit'] font-medium text-[#59595a] text-[14px] hover:text-primary transition-colors inline-flex items-center gap-[6px]">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-[16px] h-[16px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>

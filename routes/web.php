@@ -33,3 +33,11 @@ Route::get('/gallery', function () {
 Route::get('/daftar', function () {
     return view('daftar');
 });
+
+Route::get('/admin/login', function () {
+    return view('admin.login');
+})->name('admin.login');
+
+Route::post('/admin/login', function () {
+    // TODO: implement authentication
+})->name('admin.login.post');

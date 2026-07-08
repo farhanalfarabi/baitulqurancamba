@@ -7,7 +7,7 @@ $navLinks = [
     ['label' => 'Pendaftaran',    'route' => '/admissions',   'bg' => ''],
     ['label' => 'Aktivitas',      'route' => '/student-life', 'bg' => ''],
     ['label' => 'Galeri',         'route' => '/gallery',      'bg' => ''],
-    ['label' => 'Kontak',         'route' => '/contact',      'bg' => 'bg-[#ffae80]'],
+    ['label' => 'Kontak',         'route' => '/contact',      'bg' => ''],
 ];
 $currentPath = request()->getPathInfo();
 @endphp
@@ -33,6 +33,10 @@ $currentPath = request()->getPathInfo();
                 {{ $item['label'] }}
             </a>
         @endforeach
+        <a href="/daftar"
+           class="{{ $currentPath === '/daftar' ? 'bg-[#e07a3a]' : 'bg-[#ff8d4d]' }} border-l-2 border-[#262626] border-solid flex items-center px-[34px] lg:px-[30px] py-[20px] lg:py-[16px] font-['Outfit'] font-semibold text-[#262626] text-[20px] lg:text-[16px] leading-[1.5] whitespace-nowrap hover:bg-[#e07a3a] transition-colors">
+            Daftar
+        </a>
     </div>
 
     {{-- Mobile Hamburger Button --}}
@@ -53,10 +57,14 @@ $currentPath = request()->getPathInfo();
             $activeBg = $isActive ? 'bg-[#ffefe5]' : $item['bg'];
         @endphp
         <a href="{{ $item['route'] }}"
-           class="{{ $activeBg }} border-b-2 border-[#262626] border-solid flex items-center px-[24px] py-[16px] font-['Outfit'] font-medium text-[#262626] text-[16px] leading-[1.5] hover:bg-[#ffefe5] transition-colors last:border-b-0">
+           class="{{ $activeBg }} border-b-2 border-[#262626] border-solid flex items-center px-[24px] py-[16px] font-['Outfit'] font-medium text-[#262626] text-[16px] leading-[1.5] hover:bg-[#ffefe5] transition-colors">
             {{ $item['label'] }}
         </a>
     @endforeach
+    <a href="/daftar"
+       class="{{ $currentPath === '/daftar' ? 'bg-[#e07a3a]' : 'bg-[#ff8d4d]' }} border-b-2 border-[#262626] border-solid flex items-center px-[24px] py-[16px] font-['Outfit'] font-semibold text-[#262626] text-[16px] leading-[1.5] hover:bg-[#e07a3a] transition-colors">
+        Daftar Sekarang
+    </a>
 </div>
 
 <script>

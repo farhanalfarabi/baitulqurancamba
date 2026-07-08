@@ -71,7 +71,46 @@
         </div>
 
         {{-- Right: Contact Form --}}
-        <div class="w-full flex-1 flex flex-col isolate">
+        <div class="w-full flex-1 flex flex-col isolate"
+            x-data="{
+                submitted: false,
+                loading: false,
+                errors: {},
+                async submit(event) {
+                    this.loading = true;
+                    this.errors = {};
+
+                    const formData = new FormData(event.target);
+
+                    try {
+                        const response = await fetch('{{ route('kontak.store') }}', {
+                            method: 'POST',
+                            body: formData,
+                            headers: { 'Accept': 'application/json' }
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            this.submitted = true;
+                            event.target.reset();
+                            this.$el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        } else {
+                            this.errors = data.errors || {};
+                            const messages = Object.values(this.errors).flat();
+                            if (messages.length) {
+                                alert('Formulir gagal dikirim:\n\n- ' + messages.join('\n- '));
+                            } else if (data.message) {
+                                alert(data.message);
+                            }
+                        }
+                    } catch (e) {
+                        alert('Gagal mengirim formulir. Silakan coba lagi.');
+                    } finally {
+                        this.loading = false;
+                    }
+                }
+            }">
             <div class="bg-white border-2 border-[#262626] flex flex-col gap-[30px] md:gap-[50px] p-[24px] md:p-[60px] xl:p-[100px] rounded-[12px] shadow-[8px_8px_0px_1px_#1e1e1e] w-full">
                 {{-- Form Header --}}
                 <div class="flex flex-col gap-[10px] md:gap-[16px]">
@@ -82,27 +121,40 @@
                     </p>
                 </div>
 
+                {{-- Success Message --}}
+                <div x-show="submitted" x-cloak x-transition
+                    class="bg-[#d4f5e2] border-2 border-[#262626] rounded-[10px] p-[20px] md:p-[24px] flex items-center gap-[14px] shadow-[4px_4px_0px_#262626]">
+                    <svg class="size-[28px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="#1a7a45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <p class="font-['Outfit'] font-semibold text-[#1a7a45] text-[15px] md:text-[16px] leading-[1.5]">Pesan berhasil dikirim! Kami akan segera menghubungi Anda.</p>
+                </div>
+
                 {{-- Form --}}
-                <form class="flex flex-col gap-[24px] md:gap-[30px]">
+                <form @submit.prevent="submit($event)" class="flex flex-col gap-[24px] md:gap-[30px]">
+                    @csrf
                     {{-- Nama Wali --}}
                     <div class="flex flex-col gap-[10px] md:gap-[14px]">
-                        <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[16px] md:text-[20px] leading-[1.5]">Nama Orang Tua / Wali</label>
-                        <input type="text" placeholder="Masukkan nama orang tua / wali"
+                        <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[16px] md:text-[20px] leading-[1.5]">Nama Orang Tua / Wali <span class="text-red-500">*</span></label>
+                        <input type="text" name="nama_wali" required placeholder="Masukkan nama orang tua / wali"
                             class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[16px] md:text-[18px] p-[16px] md:p-[24px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
+                        <p x-show="errors.nama_wali" x-cloak class="font-['Outfit'] font-medium text-red-600 text-[13px]" x-text="errors.nama_wali?.[0]"></p>
                     </div>
 
                     {{-- Nomor HP --}}
                     <div class="flex flex-col gap-[10px] md:gap-[14px]">
-                        <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[16px] md:text-[20px] leading-[1.5]">Nomor Telepon / WhatsApp</label>
-                        <input type="tel" placeholder="Masukkan nomor telepon / WhatsApp"
+                        <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[16px] md:text-[20px] leading-[1.5]">Nomor Telepon / WhatsApp <span class="text-red-500">*</span></label>
+                        <input type="tel" name="no_telepon" required placeholder="Masukkan nomor telepon / WhatsApp"
                             class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[16px] md:text-[18px] p-[16px] md:p-[24px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors">
+                        <p x-show="errors.no_telepon" x-cloak class="font-['Outfit'] font-medium text-red-600 text-[13px]" x-text="errors.no_telepon?.[0]"></p>
                     </div>
 
                     {{-- Program yang Diminati --}}
                     <div class="flex flex-col gap-[10px] md:gap-[14px]">
-                        <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[16px] md:text-[20px] leading-[1.5]">Program yang Diminati</label>
+                        <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[16px] md:text-[20px] leading-[1.5]">Program yang Diminati <span class="text-red-500">*</span></label>
                         <div class="relative">
-                            <select class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[16px] md:text-[18px] p-[16px] md:p-[24px] rounded-[8px] w-full appearance-none focus:outline-none focus:border-primary transition-colors cursor-pointer">
+                            <select name="program_diminati" required
+                                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[16px] md:text-[18px] p-[16px] md:p-[24px] rounded-[8px] w-full appearance-none focus:outline-none focus:border-primary transition-colors cursor-pointer">
                                 <option value="" disabled selected>Pilih program</option>
                                 <option value="wustha">Wustha (Setara SMP)</option>
                                 <option value="ulya">Ulya (Setara SMA)</option>
@@ -114,19 +166,21 @@
                                 </svg>
                             </div>
                         </div>
+                        <p x-show="errors.program_diminati" x-cloak class="font-['Outfit'] font-medium text-red-600 text-[13px]" x-text="errors.program_diminati?.[0]"></p>
                     </div>
 
                     {{-- Pesan --}}
                     <div class="flex flex-col gap-[10px] md:gap-[14px]">
-                        <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[16px] md:text-[20px] leading-[1.5]">Pesan / Pertanyaan</label>
-                        <textarea rows="5" placeholder="Tuliskan pertanyaan atau pesan Anda di sini..."
+                        <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[16px] md:text-[20px] leading-[1.5]">Pesan / Pertanyaan <span class="text-red-500">*</span></label>
+                        <textarea name="pesan" rows="5" required placeholder="Tuliskan pertanyaan atau pesan Anda di sini..."
                             class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#59595a] text-[16px] md:text-[18px] p-[16px] md:p-[24px] rounded-[8px] w-full focus:outline-none focus:border-primary transition-colors resize-none"></textarea>
+                        <p x-show="errors.pesan" x-cloak class="font-['Outfit'] font-medium text-red-600 text-[13px]" x-text="errors.pesan?.[0]"></p>
                     </div>
 
                     {{-- Submit --}}
-                    <button type="submit"
-                        class="bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[16px] md:text-[20px] px-[40px] py-[16px] md:py-[20px] rounded-[8px] shadow-[4px_4px_0px_#262626] w-full hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all">
-                        Kirim Pesan
+                    <button type="submit" :disabled="loading"
+                        class="bg-primary border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[16px] md:text-[20px] px-[40px] py-[16px] md:py-[20px] rounded-[8px] shadow-[4px_4px_0px_#262626] w-full hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#262626] transition-all disabled:opacity-60 disabled:pointer-events-none">
+                        <span x-text="loading ? 'Mengirim...' : 'Kirim Pesan'"></span>
                     </button>
                 </form>
             </div>

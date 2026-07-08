@@ -18,6 +18,8 @@ class PendaftaranController extends Controller
             $data = $request->validated();
             $data['no_pendaftaran'] = Pendaftaran::generateNoPendaftaran();
             $data['status'] = 'menunggu';
+            $data['konfirmasi_bayar'] = $data['konfirmasi_bayar'] === 'sudah';
+            $data['persetujuan'] = filter_var($data['persetujuan'], FILTER_VALIDATE_BOOLEAN);
 
             // Handle file uploads
             $fileFields = ['foto_kk', 'foto_transkrip', 'rekaman_maryam', 'foto_keluarga', 'bukti_transfer'];

@@ -149,3 +149,10 @@ input:focus, textarea:focus, select:focus {
 [data-aos].aos-animate {
     pointer-events: auto;
 }
+
+/* =====================
+   Alpine cloak
+   ===================== */
+[x-cloak] {
+    display: none !important;
+}

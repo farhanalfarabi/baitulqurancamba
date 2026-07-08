@@ -51,7 +51,7 @@ class StorePendaftaranRequest extends FormRequest
 
             'nama_pengisi' => 'required|string|max:255',
             'persetujuan' => 'required|accepted',
-            'konfirmasi_bayar' => 'required|accepted',
+            'konfirmasi_bayar' => 'required|in:sudah,belum',
         ];
     }
 
@@ -94,7 +94,8 @@ class StorePendaftaranRequest extends FormRequest
 
             'nama_pengisi.required' => 'Nama pengisi wajib diisi',
             'persetujuan.accepted' => 'Anda harus menyetujui pernyataan',
-            'konfirmasi_bayar.accepted' => 'Anda harus mengkonfirmasi pembayaran',
+            'konfirmasi_bayar.required' => 'Konfirmasi pembayaran wajib dipilih',
+            'konfirmasi_bayar.in' => 'Konfirmasi pembayaran tidak valid',
         ];
     }
 }

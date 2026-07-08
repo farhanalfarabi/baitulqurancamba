@@ -5,6 +5,40 @@
         loading: false,
         noPendaftaran: '',
         errors: {},
+        files: {
+            foto_kk: null,
+            foto_transkrip: null,
+            rekaman_maryam: null,
+            foto_keluarga: null,
+            bukti_transfer: null,
+        },
+        formatFileSize(bytes) {
+            if (!bytes) return '';
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        },
+        handleFile(event, key) {
+            const file = event.target.files[0];
+            if (this.files[key]?.url) URL.revokeObjectURL(this.files[key].url);
+
+            if (!file) {
+                this.files[key] = null;
+                return;
+            }
+
+            this.files[key] = {
+                name: file.name,
+                size: file.size,
+                isImage: file.type.startsWith('image/'),
+                url: file.type.startsWith('image/') ? URL.createObjectURL(file) : null,
+            };
+        },
+        removeFile(key) {
+            if (this.files[key]?.url) URL.revokeObjectURL(this.files[key].url);
+            this.files[key] = null;
+            this.$refs[key].value = '';
+        },
         async submit(event) {
             this.loading = true;
             this.errors = {};
@@ -26,7 +60,13 @@
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 } else {
                     this.errors = data.errors || {};
-                    if (data.message) alert(data.message);
+                    const messages = Object.values(this.errors).flat();
+                    if (messages.length) {
+                        alert('Formulir gagal dikirim:\n\n- ' + messages.join('\n- '));
+                    } else if (data.message) {
+                        alert(data.message);
+                    }
+                    this.$el.querySelector('form').scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             } catch (e) {
                 alert('Gagal mengirim formulir. Silakan coba lagi.');
@@ -88,6 +128,17 @@
         <div class="bg-white border-2 border-[#262626] rounded-[12px] shadow-[6px_6px_0px_#262626] p-[30px] md:p-[50px] xl:p-[60px]">
             <form @submit.prevent="submit($event)" class="flex flex-col gap-[48px] md:gap-[60px]">
                 @csrf
+
+                {{-- Error Summary --}}
+                <div x-show="Object.keys(errors).length > 0" x-cloak
+                    class="bg-[#ffe4e4] border-2 border-[#262626] rounded-[10px] p-[20px] md:p-[24px] flex flex-col gap-[10px] shadow-[4px_4px_0px_#262626]">
+                    <p class="font-['Raleway'] font-bold text-[#8a1f1f] text-[16px] md:text-[18px] leading-[1.3]">Formulir gagal dikirim, mohon periksa kembali:</p>
+                    <ul class="flex flex-col gap-[4px] list-disc pl-[20px]">
+                        <template x-for="message in Object.values(errors).flat()" :key="message">
+                            <li class="font-['Outfit'] font-medium text-[#8a1f1f] text-[14px] md:text-[15px]" x-text="message"></li>
+                        </template>
+                    </ul>
+                </div>
 
                 {{-- SECTION 1: DATA CALON SANTRI --}}
                 <div class="flex flex-col gap-[24px] md:gap-[30px]">
@@ -346,53 +397,17 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-[20px] md:gap-[24px]">
-                        {{-- Foto Kartu Keluarga --}}
-                        <div class="flex flex-col gap-[8px]">
-                            <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Foto Kartu Keluarga <span class="text-red-500">*</span></label>
-                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-primary hover:bg-primary-wash transition-colors group">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-primary transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-                                </svg>
-                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-primary transition-colors">Klik untuk upload foto KK</span>
-                                <input type="file" name="foto_kk" required accept=".jpg,.jpeg,.png,.pdf" class="hidden">
-                            </label>
-                        </div>
+                        <x-daftar.file-upload name="foto_kk" label="Foto Kartu Keluarga" :required="true"
+                            accept=".jpg,.jpeg,.png,.pdf" hint="Klik untuk upload foto KK" />
 
-                        {{-- Foto Transkrip Nilai --}}
-                        <div class="flex flex-col gap-[8px]">
-                            <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Foto Transkrip Nilai Ujian Akhir <span class="text-red-500">*</span></label>
-                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-primary hover:bg-primary-wash transition-colors group">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-primary transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-                                </svg>
-                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-primary transition-colors">Klik untuk upload transkrip nilai</span>
-                                <input type="file" name="foto_transkrip" accept=".jpg,.jpeg,.png,.pdf" class="hidden">
-                            </label>
-                        </div>
+                        <x-daftar.file-upload name="foto_transkrip" label="Foto Transkrip Nilai Ujian Akhir"
+                            accept=".jpg,.jpeg,.png,.pdf" hint="Klik untuk upload transkrip nilai" />
 
-                        {{-- Rekaman Bacaan Surah Maryam --}}
-                        <div class="flex flex-col gap-[8px]">
-                            <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Rekaman Bacaan Surah Maryam Ayat 1-5 <span class="text-red-500">*</span></label>
-                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-primary hover:bg-primary-wash transition-colors group">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-primary transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-                                </svg>
-                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-primary transition-colors">Upload file audio/video atau dokumen</span>
-                                <input type="file" name="rekaman_maryam" accept=".mp3,.mp4,.m4a,.ogg,.wav,.pdf" class="hidden">
-                            </label>
-                        </div>
+                        <x-daftar.file-upload name="rekaman_maryam" label="Rekaman Bacaan Surah Maryam Ayat 1-5"
+                            accept=".mp3,.mp4,.m4a,.ogg,.wav,.pdf" hint="Upload file audio/video atau dokumen" />
 
-                        {{-- Foto Bersama Keluarga --}}
-                        <div class="flex flex-col gap-[8px]">
-                            <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Foto Bersama Keluarga atau Wali <span class="text-red-500">*</span></label>
-                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-primary hover:bg-primary-wash transition-colors group">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-primary transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-                                </svg>
-                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-primary transition-colors">Klik untuk upload foto keluarga</span>
-                                <input type="file" name="foto_keluarga" accept=".jpg,.jpeg,.png" class="hidden">
-                            </label>
-                        </div>
+                        <x-daftar.file-upload name="foto_keluarga" label="Foto Bersama Keluarga atau Wali"
+                            accept=".jpg,.jpeg,.png" hint="Klik untuk upload foto keluarga" />
                     </div>
                 </div>
 
@@ -424,16 +439,8 @@
                         </div>
 
                         {{-- Upload Bukti Transfer --}}
-                        <div class="flex flex-col gap-[8px]">
-                            <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Upload Bukti Transfer <span class="text-red-500">*</span></label>
-                            <label class="bg-[#fffcfa] border-2 border-dashed border-[#262626] rounded-[8px] p-[20px] md:p-[24px] flex flex-col items-center gap-[10px] cursor-pointer hover:border-primary hover:bg-primary-wash transition-colors group">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-[32px] h-[32px] text-[#59595a] group-hover:text-primary transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-                                </svg>
-                                <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-primary transition-colors">Klik untuk upload bukti transfer</span>
-                                <input type="file" name="bukti_transfer" required accept=".jpg,.jpeg,.png,.pdf" class="hidden">
-                            </label>
-                        </div>
+                        <x-daftar.file-upload name="bukti_transfer" label="Upload Bukti Transfer" :required="true"
+                            accept=".jpg,.jpeg,.png,.pdf" hint="Klik untuk upload bukti transfer" />
 
                         {{-- Konfirmasi Pembayaran --}}
                         <div class="flex flex-col gap-[10px]">

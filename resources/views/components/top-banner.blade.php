@@ -1,8 +1,9 @@
-{{-- Top Banner: responsive admission strip --}}
-<div data-aos="fade-down"
+{{-- Top Banner: responsive admission strip, sourced from active Pengumuman --}}
+@if($items->isNotEmpty())
+<div data-aos="fade-down" id="top-banner-rotator" data-items="{{ $items->values()->toJson() }}"
      class="bg-primary border-2 border-[#262626] border-solid flex gap-[14px] items-center justify-center overflow-hidden py-[14px] sm:py-[10px] relative rounded-[8px] w-full">
-    <p class="font-['Outfit'] font-medium text-white text-[20px] sm:text-[14px] leading-[1.5] text-center">
-        Pendaftaran Santri Baru Dibuka — Segera Amankan Tempat Anda
+    <p data-announcement-text class="font-['Outfit'] font-medium text-white text-[20px] sm:text-[14px] leading-[1.5] text-center">
+        {{ $items->first() }}
     </p>
     <div class="shrink-0 size-[30px] sm:size-[22px]">
         <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" class="size-full">
@@ -10,3 +11,4 @@
         </svg>
     </div>
 </div>
+@endif

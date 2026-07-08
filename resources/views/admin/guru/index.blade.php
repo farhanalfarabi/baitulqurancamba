@@ -5,6 +5,12 @@
 
 @section('content')
 
+@if(session('success'))
+<div class="bg-[#d4f5e2] border-2 border-[#262626] rounded-[10px] p-[14px_20px] mb-[20px] shadow-[3px_3px_0px_#262626]">
+    <p class="font-['Outfit'] font-semibold text-[#1a7a45] text-[13px]">{{ session('success') }}</p>
+</div>
+@endif
+
 <div class="flex items-center justify-between mb-[20px]">
     <div class="flex gap-[10px] flex-wrap">
         @foreach(['Semua' => '', 'Agama' => 'agama', 'Umum' => 'umum'] as $label => $val)
@@ -34,42 +40,51 @@
                 </tr>
             </thead>
             <tbody>
-                @php
-                    $guru = [
-                        [1, 'Ust. Ahmad Hambali',    'Tahfizh Al-Qur\'an',    'Agama', '081234567801', 'Aktif'],
-                        [2, 'Ust. Muhammad Ikhwan',  'Fiqih & Aqidah',        'Agama', '081234567802', 'Aktif'],
-                        [3, 'Ustadzah Fatimah',      'Tahsin & Tajwid',       'Agama', '081234567803', 'Aktif'],
-                        [4, 'Bpk. Rizal, S.Pd',      'Matematika',            'Umum',  '081234567804', 'Aktif'],
-                        [5, 'Ibu Nurhayati, S.Pd',   'Bahasa Indonesia',      'Umum',  '081234567805', 'Aktif'],
-                        [6, 'Bpk. Sulaiman, S.Pd',   'IPA',                   'Umum',  '081234567806', 'Aktif'],
-                        [7, 'Ust. Abdullah Hasan',   'Bahasa Arab',           'Agama', '081234567807', 'Aktif'],
-                        [8, 'Ibu Rahma, S.Pd',        'Bahasa Inggris',        'Umum',  '081234567808', 'Aktif'],
-                    ];
-                @endphp
-                @foreach($guru as $i => $row)
-                <tr class="{{ $i % 2 === 0 ? 'bg-white' : 'bg-[#fafafa]' }} border-b border-[#eee] hover:bg-[#f0fff4] transition-colors">
-                    <td class="px-[16px] py-[12px] font-['Outfit'] font-medium text-[#888] text-[13px]">{{ $row[0] }}</td>
-                    <td class="px-[16px] py-[12px] font-['Outfit'] font-semibold text-[#262626] text-[13px] md:text-[14px] whitespace-nowrap">{{ $row[1] }}</td>
-                    <td class="px-[16px] py-[12px] font-['Outfit'] font-medium text-[#555] text-[13px] whitespace-nowrap">{{ $row[2] }}</td>
+                @forelse($guru as $item)
+                <tr class="{{ $loop->even ? 'bg-[#fafafa]' : 'bg-white' }} border-b border-[#eee] hover:bg-[#f0fff4] transition-colors">
+                    <td class="px-[16px] py-[12px] font-['Outfit'] font-medium text-[#888] text-[13px]">{{ $guru->firstItem() + $loop->index }}</td>
+                    <td class="px-[16px] py-[12px] font-['Outfit'] font-semibold text-[#262626] text-[13px] md:text-[14px] whitespace-nowrap">{{ $item->nama_lengkap }}</td>
+                    <td class="px-[16px] py-[12px] font-['Outfit'] font-medium text-[#555] text-[13px] whitespace-nowrap">{{ $item->bidang_mengajar }}</td>
                     <td class="px-[16px] py-[12px]">
-                        <span class="{{ $row[3] === 'Agama' ? 'bg-[#d4f5e2] text-[#1a7a45]' : 'bg-[#cce8ff] text-[#1a4a7a]' }} border border-[#262626] font-['Outfit'] font-semibold text-[11px] px-[8px] py-[2px] rounded-[4px]">{{ $row[3] }}</span>
+                        <span class="{{ $item->jenis_guru === 'Agama' ? 'bg-[#d4f5e2] text-[#1a7a45]' : 'bg-[#cce8ff] text-[#1a4a7a]' }} border border-[#262626] font-['Outfit'] font-semibold text-[11px] px-[8px] py-[2px] rounded-[4px]">{{ $item->jenis_guru }}</span>
                     </td>
-                    <td class="px-[16px] py-[12px] font-['Outfit'] font-medium text-[#888] text-[13px]">{{ $row[4] }}</td>
+                    <td class="px-[16px] py-[12px] font-['Outfit'] font-medium text-[#888] text-[13px]">{{ $item->no_hp }}</td>
                     <td class="px-[16px] py-[12px]">
-                        <span class="bg-[#d4f5e2] text-[#1a7a45] border border-[#262626] font-['Outfit'] font-semibold text-[11px] px-[10px] py-[3px] rounded-[6px]">{{ $row[5] }}</span>
+                        <span class="{{ $item->status === 'Aktif' ? 'bg-[#d4f5e2] text-[#1a7a45]' : 'bg-[#f5f5f5] text-[#888]' }} border border-[#262626] font-['Outfit'] font-semibold text-[11px] px-[10px] py-[3px] rounded-[6px]">{{ $item->status }}</span>
                     </td>
                     <td class="px-[16px] py-[12px] flex gap-[8px]">
-                        <button class="bg-[#f5f5f5] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[12px] px-[10px] py-[5px] rounded-[6px] shadow-[2px_2px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#262626] transition-all">Edit</button>
-                        <button class="bg-[#ffe5e5] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#c53030] text-[12px] px-[10px] py-[5px] rounded-[6px] shadow-[2px_2px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#262626] transition-all">Hapus</button>
+                        <a href="{{ route('admin.guru.edit', $item) }}" class="bg-[#f5f5f5] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[12px] px-[10px] py-[5px] rounded-[6px] shadow-[2px_2px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#262626] transition-all">Edit</a>
+                        <form method="POST" action="{{ route('admin.guru.destroy', $item) }}" onsubmit="return confirm('Yakin hapus data guru ini?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="bg-[#ffe5e5] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#c53030] text-[12px] px-[10px] py-[5px] rounded-[6px] shadow-[2px_2px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#262626] transition-all">Hapus</button>
+                        </form>
                     </td>
                 </tr>
-                @endforeach
+                @empty
+                <tr>
+                    <td colspan="7" class="px-[16px] py-[40px] text-center">
+                        <p class="font-['Outfit'] font-medium text-[#888] text-[14px]">Belum ada data guru</p>
+                    </td>
+                </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
-    <div class="px-[20px] py-[14px] border-t-2 border-[#eee]">
-        <p class="font-['Outfit'] font-medium text-[#888] text-[13px]">Total: 18 tenaga pendidik (10 Agama, 8 Umum)</p>
+    @if($guru->hasPages())
+    <div class="px-[20px] py-[14px] border-t-2 border-[#eee] flex items-center justify-between">
+        <p class="font-['Outfit'] font-medium text-[#888] text-[13px]">
+            Menampilkan {{ $guru->firstItem() }} - {{ $guru->lastItem() }} dari {{ $guru->total() }} tenaga pendidik
+        </p>
+        <div class="flex gap-[8px]">
+            {{ $guru->links() }}
+        </div>
     </div>
+    @else
+    <div class="px-[20px] py-[14px] border-t-2 border-[#eee]">
+        <p class="font-['Outfit'] font-medium text-[#888] text-[13px]">Total: {{ $guru->total() }} tenaga pendidik</p>
+    </div>
+    @endif
 </div>
 
 @endsection

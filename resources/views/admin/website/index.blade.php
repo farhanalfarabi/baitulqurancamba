@@ -5,6 +5,12 @@
 
 @section('content')
 
+@if(session('success'))
+<div class="bg-[#d4f5e2] border-2 border-[#262626] rounded-[10px] p-[14px_20px] mb-[20px] shadow-[3px_3px_0px_#262626]">
+    <p class="font-['Outfit'] font-semibold text-[#1a7a45] text-[13px]">{{ session('success') }}</p>
+</div>
+@endif
+
 <div x-data="{ tab: 'pengumuman' }">
 
     {{-- Tabs --}}
@@ -27,36 +33,48 @@
                     <h2 class="font-['Raleway'] font-bold text-[#262626] text-[15px]">Pengumuman Aktif</h2>
                 </div>
                 <div class="flex flex-col divide-y-2 divide-[#eee]">
-                    @foreach(['Pendaftaran Santri Baru 2026/2027 Dibuka', 'Pengumuman Hasil Seleksi Tahap 1', 'Jadwal Tes Masuk Pesantren'] as $i => $item)
-                    <div class="flex items-center justify-between px-[20px] py-[14px]">
-                        <div>
-                            <p class="font-['Outfit'] font-semibold text-[#262626] text-[13px]">{{ $item }}</p>
-                            <p class="font-['Outfit'] font-medium text-[#888] text-[12px] mt-[2px]">Aktif • {{ now()->subDays($i * 3)->format('d M Y') }}</p>
+                    @forelse($pengumuman as $item)
+                    <div class="flex items-center justify-between px-[20px] py-[14px] gap-[12px]">
+                        <div class="min-w-0">
+                            <p class="font-['Outfit'] font-semibold text-[#262626] text-[13px] truncate">{{ $item->isi }}</p>
+                            <p class="font-['Outfit'] font-medium text-[#888] text-[12px] mt-[2px]">{{ $item->aktif ? 'Aktif' : 'Nonaktif' }} • {{ $item->created_at->format('d M Y') }}</p>
                         </div>
-                        <div class="flex gap-[8px]">
-                            <button class="bg-[#f5f5f5] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[11px] px-[10px] py-[5px] rounded-[6px] shadow-[2px_2px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#262626] transition-all">Edit</button>
-                            <button class="bg-[#ffe5e5] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#c53030] text-[11px] px-[10px] py-[5px] rounded-[6px] shadow-[2px_2px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#262626] transition-all">Hapus</button>
+                        <div class="flex gap-[8px] shrink-0">
+                            <form method="POST" action="{{ route('admin.pengumuman.toggle', $item) }}">
+                                @csrf
+                                <button type="submit" class="bg-[#f5f5f5] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[11px] px-[10px] py-[5px] rounded-[6px] shadow-[2px_2px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#262626] transition-all whitespace-nowrap">
+                                    {{ $item->aktif ? 'Nonaktifkan' : 'Aktifkan' }}
+                                </button>
+                            </form>
+                            <form method="POST" action="{{ route('admin.pengumuman.destroy', $item) }}" onsubmit="return confirm('Yakin hapus pengumuman ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="bg-[#ffe5e5] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#c53030] text-[11px] px-[10px] py-[5px] rounded-[6px] shadow-[2px_2px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#262626] transition-all">Hapus</button>
+                            </form>
                         </div>
                     </div>
-                    @endforeach
+                    @empty
+                    <div class="px-[20px] py-[24px] text-center">
+                        <p class="font-['Outfit'] font-medium text-[#888] text-[13px]">Belum ada pengumuman</p>
+                    </div>
+                    @endforelse
                 </div>
             </div>
             {{-- Form --}}
             <div class="bg-white border-2 border-[#262626] rounded-[12px] shadow-[4px_4px_0px_#262626] p-[20px]">
                 <h2 class="font-['Raleway'] font-bold text-[#262626] text-[15px] mb-[16px]">Tambah Pengumuman</h2>
-                <form class="flex flex-col gap-[14px]">
-                    <div class="flex flex-col gap-[6px]">
-                        <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[12px]">Judul</label>
-                        <input type="text" placeholder="Judul pengumuman"
-                            class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#aaa] text-[13px] p-[10px] rounded-[8px] focus:outline-none focus:border-[#1a5c2e] transition-colors">
-                    </div>
+                <form method="POST" action="{{ route('admin.pengumuman.store') }}" class="flex flex-col gap-[14px]">
+                    @csrf
                     <div class="flex flex-col gap-[6px]">
                         <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[12px]">Isi Pengumuman</label>
-                        <textarea rows="4" placeholder="Tulis isi pengumuman..."
-                            class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#aaa] text-[13px] p-[10px] rounded-[8px] focus:outline-none focus:border-[#1a5c2e] transition-colors resize-none"></textarea>
+                        <textarea name="isi" rows="4" placeholder="Tulis isi pengumuman..."
+                            class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#aaa] text-[13px] p-[10px] rounded-[8px] focus:outline-none focus:border-[#1a5c2e] transition-colors resize-none">{{ old('isi') }}</textarea>
+                        @error('isi')
+                        <p class="font-['Outfit'] font-medium text-red-600 text-[12px]">{{ $message }}</p>
+                        @enderror
                     </div>
                     <div class="flex items-center gap-[8px]">
-                        <input type="checkbox" id="aktif" checked class="w-[16px] h-[16px] accent-[#1a5c2e]">
+                        <input type="checkbox" name="aktif" id="aktif" value="1" checked class="w-[16px] h-[16px] accent-[#1a5c2e]">
                         <label for="aktif" class="font-['Outfit'] font-medium text-[#262626] text-[13px]">Tampilkan di website</label>
                     </div>
                     <button type="submit" class="bg-[#1a5c2e] border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[13px] px-[20px] py-[10px] rounded-[8px] shadow-[3px_3px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#262626] transition-all">

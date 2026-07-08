@@ -8,21 +8,21 @@
 {{-- Stat Cards --}}
 <div class="grid grid-cols-2 xl:grid-cols-4 gap-[16px] md:gap-[20px] mb-[30px]">
     @foreach([
-        ['label' => 'Total Pendaftar',   'value' => '48',  'sub' => '+5 minggu ini',  'bg' => 'bg-[#ffdecc]', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />'],
-        ['label' => 'Pending Review',    'value' => '12',  'sub' => 'Menunggu proses', 'bg' => 'bg-[#fff3cc]', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />'],
-        ['label' => 'Santri Aktif',      'value' => '124', 'sub' => 'SMP & SMA',       'bg' => 'bg-[#d4f5e2]', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />'],
-        ['label' => 'Total Guru',        'value' => '18',  'sub' => 'Agama & Umum',    'bg' => 'bg-[#cce8ff]', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />'],
+        ['label' => 'Total Pendaftar',   'value' => '48',  'sub' => '+5 minggu ini',  'bg' => 'bg-[#ff8d4d]',  'iconbg' => 'bg-[#fff]', 'textcolor' => 'text-white', 'subcolor' => 'text-orange-100', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />'],
+        ['label' => 'Pending Review',    'value' => '12',  'sub' => 'Menunggu proses', 'bg' => 'bg-[#f59e0b]',  'iconbg' => 'bg-[#fff]', 'textcolor' => 'text-white', 'subcolor' => 'text-yellow-100', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />'],
+        ['label' => 'Santri Aktif',      'value' => '124', 'sub' => 'SMP & SMA',       'bg' => 'bg-[#10b981]',  'iconbg' => 'bg-[#fff]', 'textcolor' => 'text-white', 'subcolor' => 'text-emerald-100', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />'],
+        ['label' => 'Total Guru',        'value' => '18',  'sub' => 'Agama & Umum',    'bg' => 'bg-[#6366f1]',  'iconbg' => 'bg-[#fff]', 'textcolor' => 'text-white', 'subcolor' => 'text-indigo-100', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />'],
     ] as $stat)
-    <div class="bg-white border-2 border-[#262626] rounded-[12px] shadow-[4px_4px_0px_#262626] p-[20px] md:p-[24px] flex flex-col gap-[16px]">
-        <div class="{{ $stat['bg'] }} border-2 border-[#262626] rounded-[8px] w-[40px] h-[40px] flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-[20px] h-[20px]" fill="none" viewBox="0 0 24 24" stroke="#262626" stroke-width="1.8">
+    <div class="{{ $stat['bg'] }} border-2 border-[#262626] rounded-[12px] shadow-[4px_4px_0px_#262626] p-[20px] md:p-[24px] flex flex-col gap-[16px]">
+        <div class="{{ $stat['iconbg'] }} border-2 border-[#262626] rounded-[8px] w-[40px] h-[40px] flex items-center justify-center opacity-90">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[20px] h-[20px] text-[#262626]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                 {!! $stat['icon'] !!}
             </svg>
         </div>
         <div>
-            <p class="font-['Raleway'] font-bold text-[#1a1a1a] text-[28px] md:text-[34px] leading-none">{{ $stat['value'] }}</p>
-            <p class="font-['Outfit'] font-semibold text-[#262626] text-[13px] md:text-[15px] mt-[4px]">{{ $stat['label'] }}</p>
-            <p class="font-['Outfit'] font-medium text-[#888] text-[12px] mt-[2px]">{{ $stat['sub'] }}</p>
+            <p class="font-['Raleway'] font-bold {{ $stat['textcolor'] }} text-[28px] md:text-[34px] leading-none">{{ $stat['value'] }}</p>
+            <p class="font-['Outfit'] font-semibold {{ $stat['textcolor'] }} text-[13px] md:text-[15px] mt-[4px]">{{ $stat['label'] }}</p>
+            <p class="font-['Outfit'] font-medium {{ $stat['subcolor'] }} text-[12px] mt-[2px]">{{ $stat['sub'] }}</p>
         </div>
     </div>
     @endforeach

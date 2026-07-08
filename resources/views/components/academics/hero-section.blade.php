@@ -28,10 +28,10 @@
         {{-- Image Grid --}}
         <div class="w-full md:flex-1 grid grid-cols-2 gap-[14px] md:gap-[20px]">
             @foreach([
-                ['bg' => 'bg-[#ffdecc]', 'src' => 'build/assets/pondok/kelas.jpg',               'alt' => 'Suasana Kelas'],
-                ['bg' => 'bg-[#cce8ff]', 'src' => 'build/assets/pondok/taklim-kitab-kuning.jpg', 'alt' => 'Taklim Kitab Kuning'],
-                ['bg' => 'bg-[#ccffe8]', 'src' => 'build/assets/pondok/halaqah-tahfidz-2.jpg',   'alt' => 'Halaqah Tahfidz'],
-                ['bg' => 'bg-[#fdf4e8]', 'src' => 'build/assets/pondok/suasana-kelas-2.jpg',     'alt' => 'Suasana Belajar'],
+                ['bg' => 'bg-[#ffdecc]', 'src' => 'images/pondok/kelas.jpg',               'alt' => 'Suasana Kelas'],
+                ['bg' => 'bg-[#cce8ff]', 'src' => 'images/pondok/taklim-kitab-kuning.jpg', 'alt' => 'Taklim Kitab Kuning'],
+                ['bg' => 'bg-[#ccffe8]', 'src' => 'images/pondok/halaqah-tahfidz-2.jpg',   'alt' => 'Halaqah Tahfidz'],
+                ['bg' => 'bg-[#fdf4e8]', 'src' => 'images/pondok/suasana-kelas-2.jpg',     'alt' => 'Suasana Belajar'],
             ] as $img)
             <div class="{{ $img['bg'] }} border-2 border-[#262626] rounded-[12px] overflow-hidden h-[160px] md:h-[220px] xl:h-[260px]">
                 <img src="{{ asset($img['src']) }}" alt="{{ $img['alt'] }}" class="w-full h-full object-cover">

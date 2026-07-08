@@ -34,7 +34,7 @@
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-[14px] md:gap-[20px]">
                     @foreach(['kelas.jpg','suasana-kelas.jpg','suasana-kelas-2.jpg','tarbiah.jpg','tarbiah-2.jpg','upacara.jpg'] as $photo)
                     <div class="bg-[#ffdecc] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[140px] md:h-[200px] xl:h-[240px]">
-                        <img src="{{ asset('build/assets/pondok/' . $photo) }}" alt="Kegiatan Belajar" class="w-full h-full object-cover">
+                        <img src="{{ asset('images/pondok/' . $photo) }}" alt="Kegiatan Belajar" class="w-full h-full object-cover">
                     </div>
                     @endforeach
                 </div>
@@ -50,7 +50,7 @@
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-[14px] md:gap-[20px]">
                     @foreach(['halaqah-tahfidz.jpg','halaqah-tahfidz-2.jpg','taklim-kitab-kuning.jpg','taklim-kitab-kuning-2.jpg','taklim-kitab-kuning-3.jpg','masjid.jpg'] as $photo)
                     <div class="bg-[#cce8ff] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[140px] md:h-[200px] xl:h-[240px]">
-                        <img src="{{ asset('build/assets/pondok/' . $photo) }}" alt="Tahfidz & Taklim" class="w-full h-full object-cover">
+                        <img src="{{ asset('images/pondok/' . $photo) }}" alt="Tahfidz & Taklim" class="w-full h-full object-cover">
                     </div>
                     @endforeach
                 </div>
@@ -66,7 +66,7 @@
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-[14px] md:gap-[20px]">
                     @foreach(['eskul-futsal.jpg','eskul-takraw.jpg','eskul-takraw-2.jpg','eskul-volly.jpg','eskul-keterampilan-dakwah.jpg','pidato-3-bahasa.jpg'] as $photo)
                     <div class="bg-[#ccffe8] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[140px] md:h-[200px] xl:h-[240px]">
-                        <img src="{{ asset('build/assets/pondok/' . $photo) }}" alt="Ekstrakurikuler" class="w-full h-full object-cover">
+                        <img src="{{ asset('images/pondok/' . $photo) }}" alt="Ekstrakurikuler" class="w-full h-full object-cover">
                     </div>
                     @endforeach
                 </div>
@@ -82,7 +82,7 @@
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-[14px] md:gap-[20px]">
                     @foreach(['asrama.jpg','masjid-2.jpg','gazebo.jpg','kantor.jpg','rumah-tamu.jpg','uks.jpg'] as $photo)
                     <div class="bg-[#fdf4e8] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[140px] md:h-[200px] xl:h-[240px]">
-                        <img src="{{ asset('build/assets/pondok/' . $photo) }}" alt="Fasilitas Pondok" class="w-full h-full object-cover">
+                        <img src="{{ asset('images/pondok/' . $photo) }}" alt="Fasilitas Pondok" class="w-full h-full object-cover">
                     </div>
                     @endforeach
                 </div>
@@ -98,7 +98,7 @@
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-[14px] md:gap-[20px]">
                     @foreach(['leadership.jpg','leadership-2.jpg','leadership-3.jpg','upacara-2.jpg','rumah-tamu-2.jpg','masjid.jpg'] as $photo)
                     <div class="bg-[#f4e8fd] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[140px] md:h-[200px] xl:h-[240px]">
-                        <img src="{{ asset('build/assets/pondok/' . $photo) }}" alt="Kegiatan Lainnya" class="w-full h-full object-cover">
+                        <img src="{{ asset('images/pondok/' . $photo) }}" alt="Kegiatan Lainnya" class="w-full h-full object-cover">
                     </div>
                     @endforeach
                 </div>

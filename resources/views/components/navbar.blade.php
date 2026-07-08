@@ -1,19 +1,21 @@
 {{-- Navbar: responsive - desktop/laptop full menu, mobile hamburger --}}
 @php
 $navLinks = [
-    ['label' => 'Home',         'route' => '/',             'bg' => ''],
-    ['label' => 'About Us',     'route' => '/about',        'bg' => ''],
-    ['label' => 'Academics',    'route' => '/academics',    'bg' => ''],
-    ['label' => 'Admissions',   'route' => '/admissions',   'bg' => ''],
-    ['label' => 'Student Life', 'route' => '/student-life', 'bg' => ''],
-    ['label' => 'Contact',      'route' => '/contact',      'bg' => 'bg-[#ffae80]'],
+    ['label' => 'Beranda',        'route' => '/',             'bg' => ''],
+    ['label' => 'Tentang Kami',   'route' => '/about',        'bg' => ''],
+    ['label' => 'Akademik',       'route' => '/academics',    'bg' => ''],
+    ['label' => 'Pendaftaran',    'route' => '/admissions',   'bg' => ''],
+    ['label' => 'Aktivitas',      'route' => '/student-life', 'bg' => ''],
+    ['label' => 'Galeri',         'route' => '/gallery',      'bg' => ''],
+    ['label' => 'Kontak',         'route' => '/contact',      'bg' => 'bg-[#ffae80]'],
 ];
 $currentPath = request()->getPathInfo();
 @endphp
 
 <nav id="main-navbar" class="navbar-sticky bg-white border-2 border-[#262626] border-solid flex items-center justify-between overflow-hidden relative rounded-[12px] w-full">
     {{-- Logo --}}
-    <a href="/" class="bg-[#ff8d4d] border-r-2 border-[#262626] border-solid flex items-center px-[24px] py-[20px] lg:px-[24px] lg:py-[20px] md:px-[20px] md:py-[16px] shrink-0">
+    <a href="/" class="bg-[#ff8d4d] border-r-2 border-[#262626] border-solid flex items-center gap-[10px] px-[24px] py-[20px] lg:px-[24px] lg:py-[20px] md:px-[20px] md:py-[16px] shrink-0">
+        <img src="{{ asset('images/logo.png') }}" alt="Logo Baitul Qur'an Camba" class="h-8 w-8 object-contain shrink-0">
         <span class="font-['Raleway'] font-bold text-white text-[24px] md:text-[20px] sm:text-[18px] leading-none tracking-tight whitespace-nowrap">
             Baitul Qur'an Camba
         </span>

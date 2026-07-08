@@ -59,7 +59,7 @@
             {{-- Avatar --}}
             <div class="{{ $teacher['bg'] }} border-2 border-[#262626] rounded-[12px] overflow-hidden h-[220px] md:h-[260px]">
                 <img
-                    src="{{ asset($teacher['gender'] === 'akhwat' ? 'build/assets/akhwat.png' : 'build/assets/ikhwan.png') }}"
+                    src="{{ asset($teacher['gender'] === 'akhwat' ? 'images/akhwat.png' : 'images/ikhwan.png') }}"
                     alt="{{ $teacher['name'] }}"
                     class="w-full h-full object-contain object-center"
                 >

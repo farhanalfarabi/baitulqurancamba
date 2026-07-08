@@ -6,7 +6,7 @@
         <div data-aos="fade-right"
              class="bg-[#ffbe99] w-full md:flex-1 h-[410px] md:h-[663px] xl:h-[785px] relative rounded-[12px] overflow-hidden border-2 border-[#262626] float-anim">
             <img
-                src="{{ asset('build/assets/hero.png') }}"
+                src="{{ asset('images/hero.png') }}"
                 alt="Pondok Pesantren Tahfizh Baitul Qur'an Camba"
                 class="absolute inset-0 w-full h-full object-cover"
             />
@@ -30,28 +30,26 @@
                 <span class="text-[#ff8d4d]">Baitul Qur'an Camba</span>
             </h1>
 
-            <p class="font-['Outfit'] font-medium text-[#333] text-[16px] leading-[1.5]">
-                Mencetak generasi berilmu, berakhlak mulia, dan siap mengabdi untuk umat.
+            <p class="font-['Outfit'] font-medium text-[#333] text-[16px] md:text-[18px] leading-[1.7]">
+                Sejak 2016, kami membina santri menjadi penghafal Al-Qur'an yang tangguh, berakhlak mulia, dan siap menjadi da'i yang berdampak. Pendidikan formal bersertifikat negara, kurikulum terpadu, dan lingkungan islami 24 jam — semua dalam satu pondok pesantren.
             </p>
 
             {{-- CTA Buttons desktop/laptop --}}
             <div class="hidden md:flex gap-[20px] items-center flex-wrap">
-                <a href="#"
-                   class="btn-press bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] lg:text-[20px] px-[30px] lg:px-[40px] py-[14px] lg:py-[16px] rounded-[8px] shadow-[4px_4px_0px_#262626]">
-                    Explore Programs
+                <a href="/academics"
                 </a>
-                <a href="#"
+                <a href="/contact"
                    class="btn-press bg-white border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] lg:text-[20px] px-[30px] lg:px-[40px] py-[14px] lg:py-[16px] rounded-[8px] shadow-[4px_4px_0px_#262626]">
-                    Book a Tour
+                    Hubungi Kami
                 </a>
             </div>
 
             {{-- Stats desktop --}}
             <div class="hidden md:flex gap-[30px] lg:gap-[50px] items-center flex-wrap mt-2">
                 @foreach([
-                    ['number' => '+7000', 'label' => 'Students Passed Out'],
-                    ['number' => '+37',   'label' => 'Awards & Recognitions'],
-                    ['number' => '+15',   'label' => 'Experience Educators'],
+                    ['number' => '+100',  'label' => 'Santri Alumni'],
+                    ['number' => '2016',  'label' => 'Tahun Berdiri'],
+                    ['number' => '+10',   'label' => 'Tenaga Pendidik'],
                 ] as $i => $stat)
                     <div data-aos="zoom-in" data-aos-delay="{{ 300 + $i * 100 }}" class="flex flex-col gap-[4px]">
                         <p class="counter font-['Outfit'] font-extrabold text-[#262626] text-[34px] lg:text-[40px] leading-[1.2]">{{ $stat['number'] }}</p>
@@ -63,9 +61,9 @@
             {{-- Mobile Stats --}}
             <div class="md:hidden bg-[#ffefe5] border-2 border-[#262626] flex flex-col gap-[20px] items-center p-[40px] rounded-[10px] shadow-[4px_4px_0px_1px_#ffbe99] w-full">
                 @foreach([
-                    ['number' => '+7000', 'label' => 'Students Passed Out'],
-                    ['number' => '+37',   'label' => 'Awards & Recognitions'],
-                    ['number' => '+15',   'label' => 'Experience Educators'],
+                    ['number' => '+100',  'label' => 'Santri Alumni'],
+                    ['number' => '2016',  'label' => 'Tahun Berdiri'],
+                    ['number' => '+10',   'label' => 'Tenaga Pendidik'],
                 ] as $i => $stat)
                     <div class="flex flex-col items-center text-center w-full">
                         <p class="counter font-['Outfit'] font-extrabold text-[#262626] text-[34px] leading-[1.2] w-full">{{ $stat['number'] }}</p>
@@ -77,11 +75,11 @@
 
             {{-- Mobile CTA --}}
             <div class="md:hidden flex flex-col gap-[14px] w-full">
-                <a href="#" class="btn-press bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center w-full">
-                    Explore Programs
+                <a href="/academics" class="btn-press bg-[#ff8d4d] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center w-full">
+                    Lihat Program
                 </a>
-                <a href="#" class="btn-press bg-white border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center w-full">
-                    Book a Tour
+                <a href="/contact" class="btn-press bg-white border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[16px] px-[30px] py-[14px] rounded-[8px] shadow-[4px_4px_0px_#262626] text-center w-full">
+                    Hubungi Kami
                 </a>
             </div>
         </div>

@@ -25,3 +25,11 @@ Route::get('/student-life', function () {
 Route::get('/contact', function () {
     return view('contact');
 });
+
+Route::get('/gallery', function () {
+    return view('gallery');
+});
+
+Route::get('/daftar', function () {
+    return view('daftar');
+});

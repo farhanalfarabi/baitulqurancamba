@@ -7,7 +7,7 @@
         <div class="flex flex-col gap-[30px] md:gap-[50px] items-start w-full lg:w-[400px] xl:w-[519px]">
             <div class="flex flex-col gap-[16px] md:gap-[20px] items-start w-full">
                 <a href="/" class="flex items-center gap-[12px]">
-                    <img src="{{ asset('build/assets/logo.png') }}" alt="Logo Baitul Qur'an Camba" class="h-8 w-8 md:h-10 md:w-10 object-contain shrink-0">
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo Baitul Qur'an Camba" class="h-8 w-8 md:h-10 md:w-10 object-contain shrink-0">
                     <div class="bg-[#ff8d4d] border-2 border-[#262626] px-[16px] py-[10px] rounded-[8px]">
                         <span class="font-['Raleway'] font-bold text-white text-[20px] md:text-[22px] leading-none">Baitul Qur'an Camba</span>
                     </div>

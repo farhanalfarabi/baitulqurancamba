@@ -2,7 +2,7 @@
 <div data-aos="fade-down"
      class="bg-[#ffdecc] border-2 border-[#262626] border-solid flex gap-[14px] items-center justify-center overflow-hidden py-[14px] sm:py-[10px] relative rounded-[8px] w-full">
     <p class="font-['Outfit'] font-medium text-[#262626] text-[20px] sm:text-[14px] leading-[1.5] text-center">
-        Admission is Open, Grab your seat now
+        Pendaftaran Santri Baru Dibuka — Segera Amankan Tempat Anda
     </p>
     <div class="shrink-0 size-[30px] sm:size-[22px]">
         <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" class="size-full">

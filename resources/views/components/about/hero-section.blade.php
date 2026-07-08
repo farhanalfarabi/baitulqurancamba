@@ -5,19 +5,19 @@
         <div class="w-full md:flex-1 grid grid-cols-2 gap-[14px] md:gap-[20px] shrink-0">
             <div
                 class="bg-[#ffbe99] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[200px] md:h-[280px] xl:h-[320px]">
-                <img src="{{ asset('build/assets/pondok/masjid.jpg') }}" alt="Masjid Baitul Qur'an Camba" class="w-full h-full object-cover">
+                <img src="{{ asset('images/pondok/masjid.jpg') }}" alt="Masjid Baitul Qur'an Camba" class="w-full h-full object-cover">
             </div>
             <div
                 class="bg-[#cce8ff] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[200px] md:h-[280px] xl:h-[320px]">
-                <img src="{{ asset('build/assets/pondok/halaqah-tahfidz.jpg') }}" alt="Halaqah Tahfidz" class="w-full h-full object-cover">
+                <img src="{{ asset('images/pondok/halaqah-tahfidz.jpg') }}" alt="Halaqah Tahfidz" class="w-full h-full object-cover">
             </div>
             <div
                 class="bg-[#ccffe8] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[200px] md:h-[280px] xl:h-[320px]">
-                <img src="{{ asset('build/assets/pondok/suasana-kelas.jpg') }}" alt="Suasana Kelas" class="w-full h-full object-cover">
+                <img src="{{ asset('images/pondok/suasana-kelas.jpg') }}" alt="Suasana Kelas" class="w-full h-full object-cover">
             </div>
             <div
                 class="bg-[#fdf4e8] border-2 border-[#262626] rounded-[12px] overflow-hidden h-[200px] md:h-[280px] xl:h-[320px]">
-                <img src="{{ asset('build/assets/pondok/asrama.jpg') }}" alt="Asrama Santri" class="w-full h-full object-cover">
+                <img src="{{ asset('images/pondok/asrama.jpg') }}" alt="Asrama Santri" class="w-full h-full object-cover">
             </div>
         </div>
 

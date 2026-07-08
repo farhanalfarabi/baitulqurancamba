@@ -15,13 +15,14 @@
         </a>
         @endforeach
     </div>
-    <div class="relative w-full sm:w-[240px]">
+    <form method="GET" class="relative w-full sm:w-[240px]">
+        <input type="hidden" name="status" value="{{ request('status') }}">
         <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-[12px] top-1/2 -translate-y-1/2 w-[16px] h-[16px] text-[#888]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
-        <input type="text" placeholder="Cari nama pendaftar..."
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama pendaftar..."
                class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] placeholder-[#aaa] text-[13px] pl-[36px] pr-[14px] py-[8px] rounded-[8px] w-full focus:outline-none focus:border-[#ff8d4d] transition-colors">
-    </div>
+    </form>
 </div>
 
 {{-- Table --}}
@@ -30,57 +31,55 @@
         <table class="w-full">
             <thead>
                 <tr class="bg-[#f5f5f5] border-b-2 border-[#262626]">
-                    @foreach(['No', 'Nama', 'J/K', 'Asal Sekolah', 'Program', 'Tanggal Daftar', 'Status', 'Aksi'] as $h)
+                    @foreach(['No. Pendaftaran', 'Nama', 'J/K', 'Asal Sekolah', 'Tanggal Daftar', 'Status', 'Aksi'] as $h)
                     <th class="text-left px-[16px] py-[13px] font-['Outfit'] font-semibold text-[#262626] text-[12px] md:text-[13px] whitespace-nowrap">{{ $h }}</th>
                     @endforeach
                 </tr>
             </thead>
             <tbody>
-                @php
-                    $pendaftar = [
-                        [1, 'Ahmad Fauzi',       'L', 'SMP Negeri 1 Camba',  'Tahfizh Intensif', '08 Jul 2026', 'Menunggu'],
-                        [2, 'Siti Aisyah',       'P', 'MTs Al-Hikmah',       'Tahfizh Regular',  '07 Jul 2026', 'Diterima'],
-                        [3, 'Muhammad Rizki',    'L', 'SD Negeri 2 Maros',   'Tahfizh Intensif', '06 Jul 2026', 'Menunggu'],
-                        [4, 'Nur Fadilah',       'P', 'MI Darul Ulum',       'Tahsin',           '05 Jul 2026', 'Ditolak'],
-                        [5, 'Habibi Rahman',     'L', 'SMP Islam Terpadu',   'Tahfizh Regular',  '04 Jul 2026', 'Menunggu'],
-                        [6, 'Fatimah Azzahra',   'P', 'SDN 03 Bone',        'Tahfizh Intensif', '03 Jul 2026', 'Diterima'],
-                        [7, 'Abdurrahman Wahid', 'L', 'MTs Nurul Islam',     'Tahfizh Regular',  '02 Jul 2026', 'Menunggu'],
-                        [8, 'Khadijah Salmah',   'P', 'SD Al-Ikhlas',        'Tahsin',           '01 Jul 2026', 'Diterima'],
-                    ];
-                    $colors = ['Menunggu' => 'bg-[#fff3cc] text-[#856404]', 'Diterima' => 'bg-[#d4f5e2] text-[#1a7a45]', 'Ditolak' => 'bg-[#ffe5e5] text-[#c53030]'];
-                @endphp
-                @foreach($pendaftar as $i => $row)
+                @forelse($pendaftaran as $i => $item)
                 <tr class="{{ $i % 2 === 0 ? 'bg-white' : 'bg-[#fafafa]' }} border-b border-[#eee] hover:bg-[#fff5f0] transition-colors">
-                    <td class="px-[16px] py-[12px] font-['Outfit'] font-medium text-[#888] text-[13px]">{{ $row[0] }}</td>
-                    <td class="px-[16px] py-[12px] font-['Outfit'] font-semibold text-[#262626] text-[13px] md:text-[14px] whitespace-nowrap">{{ $row[1] }}</td>
+                    <td class="px-[16px] py-[12px] font-['Outfit'] font-medium text-[#888] text-[13px]">{{ $item->no_pendaftaran }}</td>
+                    <td class="px-[16px] py-[12px] font-['Outfit'] font-semibold text-[#262626] text-[13px] md:text-[14px] whitespace-nowrap">{{ $item->nama_lengkap }}</td>
                     <td class="px-[16px] py-[12px]">
-                        <span class="{{ $row[2] === 'L' ? 'bg-[#cce8ff]' : 'bg-[#ffd5e8]' }} border border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[11px] px-[8px] py-[2px] rounded-[4px]">{{ $row[2] === 'L' ? 'Putra' : 'Putri' }}</span>
+                        <span class="{{ $item->jenis_kelamin === 'Laki-laki' ? 'bg-[#cce8ff]' : 'bg-[#ffd5e8]' }} border border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[11px] px-[8px] py-[2px] rounded-[4px]">
+                            {{ $item->jenis_kelamin === 'Laki-laki' ? 'Putra' : 'Putri' }}
+                        </span>
                     </td>
-                    <td class="px-[16px] py-[12px] font-['Outfit'] font-medium text-[#555] text-[13px] whitespace-nowrap">{{ $row[3] }}</td>
-                    <td class="px-[16px] py-[12px] font-['Outfit'] font-medium text-[#555] text-[13px] whitespace-nowrap">{{ $row[4] }}</td>
-                    <td class="px-[16px] py-[12px] font-['Outfit'] font-medium text-[#888] text-[12px] whitespace-nowrap">{{ $row[5] }}</td>
+                    <td class="px-[16px] py-[12px] font-['Outfit'] font-medium text-[#555] text-[13px] whitespace-nowrap">{{ $item->asal_sekolah }}</td>
+                    <td class="px-[16px] py-[12px] font-['Outfit'] font-medium text-[#888] text-[12px] whitespace-nowrap">{{ $item->created_at->format('d M Y') }}</td>
                     <td class="px-[16px] py-[12px]">
-                        <span class="inline-block {{ $colors[$row[6]] }} border border-[#262626] font-['Outfit'] font-semibold text-[11px] px-[10px] py-[3px] rounded-[6px]">{{ $row[6] }}</span>
+                        <span class="inline-block {{ $item->getStatusBadgeClass() }} border border-[#262626] font-['Outfit'] font-semibold text-[11px] px-[10px] py-[3px] rounded-[6px]">
+                            {{ ucfirst($item->status) }}
+                        </span>
                     </td>
                     <td class="px-[16px] py-[12px]">
-                        <a href="/admin/pendaftaran/{{ $row[0] }}"
+                        <a href="{{ route('admin.pendaftaran.show', $item) }}"
                            class="bg-[#f5f5f5] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[12px] px-[12px] py-[6px] rounded-[6px] shadow-[2px_2px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#262626] transition-all whitespace-nowrap inline-block">
                             Lihat Detail
                         </a>
                     </td>
                 </tr>
-                @endforeach
+                @empty
+                <tr>
+                    <td colspan="7" class="px-[16px] py-[40px] text-center">
+                        <p class="font-['Outfit'] font-medium text-[#888] text-[14px]">Belum ada data pendaftaran</p>
+                    </td>
+                </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
+    @if($pendaftaran->hasPages())
     <div class="px-[20px] py-[14px] border-t-2 border-[#eee] flex items-center justify-between">
-        <p class="font-['Outfit'] font-medium text-[#888] text-[13px]">Menampilkan 8 dari 48 pendaftar</p>
+        <p class="font-['Outfit'] font-medium text-[#888] text-[13px]">
+            Menampilkan {{ $pendaftaran->firstItem() }} - {{ $pendaftaran->lastItem() }} dari {{ $pendaftaran->total() }} pendaftar
+        </p>
         <div class="flex gap-[8px]">
-            @foreach(['‹', '1', '2', '3', '›'] as $p)
-            <button class="{{ $p === '1' ? 'bg-[#262626] text-white' : 'bg-white text-[#262626] hover:bg-[#f5f5f5]' }} border-2 border-[#262626] font-['Outfit'] font-medium text-[13px] w-[32px] h-[32px] rounded-[6px] transition-colors">{{ $p }}</button>
-            @endforeach
+            {{ $pendaftaran->links() }}
         </div>
     </div>
+    @endif
 </div>
 
 @endsection

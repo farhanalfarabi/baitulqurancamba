@@ -2,17 +2,37 @@
 <section
     x-data="{
         submitted: false,
+        loading: false,
         noPendaftaran: '',
-        generateNomor() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const rand = Math.floor(1000 + Math.random() * 9000);
-            this.noPendaftaran = 'BQC-' + year + '-' + rand;
-        },
-        submit() {
-            this.generateNomor();
-            this.submitted = true;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        errors: {},
+        async submit(event) {
+            this.loading = true;
+            this.errors = {};
+
+            const formData = new FormData(event.target);
+
+            try {
+                const response = await fetch('{{ route('pendaftaran.store') }}', {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    this.noPendaftaran = data.no_pendaftaran;
+                    this.submitted = true;
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    this.errors = data.errors || {};
+                    if (data.message) alert(data.message);
+                }
+            } catch (e) {
+                alert('Gagal mengirim formulir. Silakan coba lagi.');
+            } finally {
+                this.loading = false;
+            }
         }
     }"
     class="w-full flex flex-col gap-[40px] md:gap-[60px] py-[60px] md:py-[100px]"
@@ -66,7 +86,8 @@
     {{-- Form --}}
     <div x-show="!submitted" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
         <div class="bg-white border-2 border-[#262626] rounded-[12px] shadow-[6px_6px_0px_#262626] p-[30px] md:p-[50px] xl:p-[60px]">
-            <form @submit.prevent="submit" class="flex flex-col gap-[48px] md:gap-[60px]">
+            <form @submit.prevent="submit($event)" class="flex flex-col gap-[48px] md:gap-[60px]">
+                @csrf
 
                 {{-- SECTION 1: DATA CALON SANTRI --}}
                 <div class="flex flex-col gap-[24px] md:gap-[30px]">
@@ -90,12 +111,12 @@
                             <label class="font-['Outfit'] font-semibold text-[#4c4c4c] text-[15px] md:text-[17px] leading-[1.5]">Jenis Kelamin <span class="text-red-500">*</span></label>
                             <div class="flex gap-[24px] md:gap-[32px]">
                                 <label class="flex items-center gap-[10px] cursor-pointer">
-                                    <input type="radio" name="jenis_kelamin" value="putra" required
+                                    <input type="radio" name="jenis_kelamin" value="Laki-laki" required
                                         class="w-[20px] h-[20px] accent-primary cursor-pointer">
                                     <span class="font-['Outfit'] font-medium text-[#262626] text-[15px] md:text-[17px]">Putra</span>
                                 </label>
                                 <label class="flex items-center gap-[10px] cursor-pointer">
-                                    <input type="radio" name="jenis_kelamin" value="putri"
+                                    <input type="radio" name="jenis_kelamin" value="Perempuan"
                                         class="w-[20px] h-[20px] accent-primary cursor-pointer">
                                     <span class="font-['Outfit'] font-medium text-[#262626] text-[15px] md:text-[17px]">Putri</span>
                                 </label>
@@ -345,7 +366,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                                 </svg>
                                 <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-primary transition-colors">Klik untuk upload transkrip nilai</span>
-                                <input type="file" name="foto_transkrip" required accept=".jpg,.jpeg,.png,.pdf" class="hidden">
+                                <input type="file" name="foto_transkrip" accept=".jpg,.jpeg,.png,.pdf" class="hidden">
                             </label>
                         </div>
 
@@ -357,7 +378,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                                 </svg>
                                 <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-primary transition-colors">Upload file audio/video atau dokumen</span>
-                                <input type="file" name="rekaman_maryam" required accept=".mp3,.mp4,.m4a,.ogg,.wav,.pdf" class="hidden">
+                                <input type="file" name="rekaman_maryam" accept=".mp3,.mp4,.m4a,.ogg,.wav,.pdf" class="hidden">
                             </label>
                         </div>
 
@@ -369,7 +390,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                                 </svg>
                                 <span class="font-['Outfit'] font-medium text-[#59595a] text-[14px] text-center group-hover:text-primary transition-colors">Klik untuk upload foto keluarga</span>
-                                <input type="file" name="foto_keluarga" required accept=".jpg,.jpeg,.png" class="hidden">
+                                <input type="file" name="foto_keluarga" accept=".jpg,.jpeg,.png" class="hidden">
                             </label>
                         </div>
                     </div>

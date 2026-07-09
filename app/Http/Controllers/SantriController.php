@@ -23,15 +23,14 @@ class SantriController extends Controller
         return view('admin.santri.index', compact('santri'));
     }
 
-    public function create(Request $request)
+    public function create()
     {
-        $pendaftaran = null;
+        return view('admin.santri.create');
+    }
 
-        if ($request->filled('pendaftaran_id')) {
-            $pendaftaran = Pendaftaran::find($request->pendaftaran_id);
-        }
-
-        return view('admin.santri.create', compact('pendaftaran'));
+    public function show(Santri $santri)
+    {
+        return view('admin.santri.show', compact('santri'));
     }
 
     public function store(StoreSantriRequest $request)
@@ -40,7 +39,7 @@ class SantriController extends Controller
 
         if ($request->hasFile('foto_santri')) {
             $file = $request->file('foto_santri');
-            $filename = time() . '_' . $file->getClientOriginalName();
+            $filename = time().'_'.$file->getClientOriginalName();
             $data['foto_santri'] = $file->storeAs('santri', $filename, 'public');
         }
 
@@ -64,7 +63,7 @@ class SantriController extends Controller
             }
 
             $file = $request->file('foto_santri');
-            $filename = time() . '_' . $file->getClientOriginalName();
+            $filename = time().'_'.$file->getClientOriginalName();
             $data['foto_santri'] = $file->storeAs('santri', $filename, 'public');
         }
 
@@ -84,7 +83,7 @@ class SantriController extends Controller
         return redirect()->route('admin.santri.index')->with('success', 'Data santri berhasil dihapus');
     }
 
-    public function createFromPendaftaran(Pendaftaran $pendaftaran)
+    public function createFromPendaftaran(Request $request, Pendaftaran $pendaftaran)
     {
         if ($pendaftaran->status !== 'diterima') {
             return redirect()->back()->with('error', 'Hanya pendaftaran dengan status "Diterima" yang dapat dijadikan santri');
@@ -94,7 +93,13 @@ class SantriController extends Controller
             return redirect()->back()->with('error', 'Pendaftaran ini sudah dijadikan data santri');
         }
 
-        Santri::createFromPendaftaran($pendaftaran);
+        $validated = $request->validate([
+            'jenjang' => 'required|in:SMP,SMA',
+            'program' => 'required|in:Tahfizh Intensif,Regular,Tahsin,Takhassus',
+            'tahun_masuk' => 'required|digits:4',
+        ]);
+
+        Santri::createFromPendaftaran($pendaftaran, $validated['jenjang'], $validated['program'], $validated['tahun_masuk']);
 
         return redirect()->route('admin.santri.index')->with('success', 'Data santri berhasil dibuat dari pendaftaran');
     }

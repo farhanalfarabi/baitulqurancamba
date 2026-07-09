@@ -52,14 +52,14 @@ class Santri extends Model
         return $query->where('jenjang', $jenjang);
     }
 
-    public static function createFromPendaftaran(Pendaftaran $pendaftaran, string $jenjang = 'SMP', string $program = 'Regular'): self
+    public static function createFromPendaftaran(Pendaftaran $pendaftaran, string $jenjang = 'SMP', string $program = 'Regular', ?string $tahunMasuk = null): self
     {
         return self::create([
             'pendaftaran_id' => $pendaftaran->id,
             'nama_lengkap' => $pendaftaran->nama_lengkap,
             'jenjang' => $jenjang,
             'program' => $program,
-            'tahun_masuk' => date('Y'),
+            'tahun_masuk' => $tahunMasuk ?? date('Y'),
             'status' => 'aktif',
             'jenis_kelamin' => $pendaftaran->jenis_kelamin,
             'tanggal_lahir' => $pendaftaran->tanggal_lahir,

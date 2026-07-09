@@ -62,14 +62,14 @@
                     this.errors = data.errors || {};
                     const messages = Object.values(this.errors).flat();
                     if (messages.length) {
-                        alert('Formulir gagal dikirim:\n\n- ' + messages.join('\n- '));
+                        await alertDialog({ title: 'Formulir Gagal Dikirim', message: messages.join('\n'), variant: 'danger' });
                     } else if (data.message) {
-                        alert(data.message);
+                        await alertDialog({ title: 'Formulir Gagal Dikirim', message: data.message, variant: 'danger' });
                     }
                     this.$el.querySelector('form').scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             } catch (e) {
-                alert('Gagal mengirim formulir. Silakan coba lagi.');
+                await alertDialog({ title: 'Terjadi Kesalahan', message: 'Gagal mengirim formulir. Silakan coba lagi.', variant: 'danger' });
             } finally {
                 this.loading = false;
             }

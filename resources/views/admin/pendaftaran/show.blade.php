@@ -208,11 +208,34 @@
                 @endif
 
                 @if($pendaftaran->status === 'diterima' && !$pendaftaran->santri)
-                    <form method="POST" action="{{ route('admin.santri.from-pendaftaran', $pendaftaran) }}">
+                    <form method="POST" action="{{ route('admin.santri.from-pendaftaran', $pendaftaran) }}" x-data="{ showConvert: false }">
                         @csrf
-                        <button type="submit" class="bg-[#4da6ff] border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[13px] px-[16px] py-[10px] rounded-[8px] shadow-[3px_3px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#262626] transition-all w-full">
+                        <button type="button" @click="showConvert = !showConvert" class="bg-[#4da6ff] border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[13px] px-[16px] py-[10px] rounded-[8px] shadow-[3px_3px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#262626] transition-all w-full">
                             → Jadikan Santri
                         </button>
+                        <div x-show="showConvert" x-transition class="mt-[10px] flex flex-col gap-[8px]">
+                            <select name="jenjang" required class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[13px] p-[8px] rounded-[8px] focus:outline-none focus:border-[#4da6ff] transition-colors appearance-none">
+                                <option value="" disabled selected>-- Pilih Jenjang --</option>
+                                <option value="SMP">SMP</option>
+                                <option value="SMA">SMA</option>
+                            </select>
+                            <select name="program" required class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[13px] p-[8px] rounded-[8px] focus:outline-none focus:border-[#4da6ff] transition-colors appearance-none">
+                                <option value="" disabled selected>-- Pilih Program --</option>
+                                <option value="Tahfizh Intensif">Tahfizh Intensif</option>
+                                <option value="Regular">Regular</option>
+                                <option value="Tahsin">Tahsin</option>
+                                <option value="Takhassus">Takhassus</option>
+                            </select>
+                            <select name="tahun_masuk" required class="bg-[#fffcfa] border-2 border-[#262626] font-['Outfit'] font-medium text-[#262626] text-[13px] p-[8px] rounded-[8px] focus:outline-none focus:border-[#4da6ff] transition-colors appearance-none">
+                                <option value="" disabled selected>-- Pilih Tahun Masuk --</option>
+                                @foreach(range(now()->year, now()->year - 15) as $year)
+                                <option value="{{ $year }}">{{ $year }}</option>
+                                @endforeach
+                            </select>
+                            <button type="submit" class="bg-[#4da6ff] border-2 border-[#262626] font-['Outfit'] font-semibold text-white text-[13px] px-[16px] py-[8px] rounded-[8px] shadow-[2px_2px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#262626] transition-all w-full">
+                                Konfirmasi Jadikan Santri
+                            </button>
+                        </div>
                     </form>
                 @endif
 

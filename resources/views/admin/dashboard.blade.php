@@ -8,10 +8,10 @@
 {{-- Stat Cards --}}
 <div class="grid grid-cols-2 xl:grid-cols-4 gap-[16px] md:gap-[20px] mb-[30px]">
     @foreach([
-        ['label' => 'Total Pendaftar',   'value' => '48',  'sub' => '+5 minggu ini',  'bg' => 'bg-[#ff8d4d]',  'iconbg' => 'bg-[#fff]', 'textcolor' => 'text-white', 'subcolor' => 'text-orange-100', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />'],
-        ['label' => 'Pending Review',    'value' => '12',  'sub' => 'Menunggu proses', 'bg' => 'bg-[#f59e0b]',  'iconbg' => 'bg-[#fff]', 'textcolor' => 'text-white', 'subcolor' => 'text-yellow-100', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />'],
-        ['label' => 'Santri Aktif',      'value' => '124', 'sub' => 'SMP & SMA',       'bg' => 'bg-[#10b981]',  'iconbg' => 'bg-[#fff]', 'textcolor' => 'text-white', 'subcolor' => 'text-emerald-100', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />'],
-        ['label' => 'Total Guru',        'value' => '18',  'sub' => 'Agama & Umum',    'bg' => 'bg-[#6366f1]',  'iconbg' => 'bg-[#fff]', 'textcolor' => 'text-white', 'subcolor' => 'text-indigo-100', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />'],
+        ['label' => 'Total Pendaftar',   'value' => $totalPendaftar,  'sub' => "+{$pendaftarMingguIni} minggu ini",  'bg' => 'bg-[#ff8d4d]',  'iconbg' => 'bg-[#fff]', 'textcolor' => 'text-white', 'subcolor' => 'text-orange-100', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />'],
+        ['label' => 'Pending Review',    'value' => $pendingReview,  'sub' => 'Menunggu proses', 'bg' => 'bg-[#f59e0b]',  'iconbg' => 'bg-[#fff]', 'textcolor' => 'text-white', 'subcolor' => 'text-yellow-100', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />'],
+        ['label' => 'Santri Aktif',      'value' => $santriAktif, 'sub' => 'SMP & SMA',       'bg' => 'bg-[#10b981]',  'iconbg' => 'bg-[#fff]', 'textcolor' => 'text-white', 'subcolor' => 'text-emerald-100', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />'],
+        ['label' => 'Total Guru',        'value' => $totalGuru,  'sub' => 'Agama & Umum',    'bg' => 'bg-[#6366f1]',  'iconbg' => 'bg-[#fff]', 'textcolor' => 'text-white', 'subcolor' => 'text-indigo-100', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />'],
     ] as $stat)
     <div class="{{ $stat['bg'] }} border-2 border-[#262626] rounded-[12px] shadow-[4px_4px_0px_#262626] p-[20px] md:p-[24px] flex flex-col gap-[16px]">
         <div class="{{ $stat['iconbg'] }} border-2 border-[#262626] rounded-[8px] w-[40px] h-[40px] flex items-center justify-center opacity-90">
@@ -38,32 +38,28 @@
         <table class="w-full">
             <thead>
                 <tr class="bg-[#f5f5f5] border-b-2 border-[#262626]">
-                    @foreach(['Nama', 'Asal Sekolah', 'Program', 'Tanggal', 'Status'] as $h)
+                    @foreach(['Nama', 'Asal Sekolah', 'Tanggal', 'Status'] as $h)
                     <th class="text-left px-[16px] md:px-[20px] py-[12px] font-['Outfit'] font-semibold text-[#262626] text-[12px] md:text-[13px] whitespace-nowrap">{{ $h }}</th>
                     @endforeach
                 </tr>
             </thead>
             <tbody>
-                @foreach([
-                    ['Ahmad Fauzi',    'SMP Negeri 1 Camba',   'Tahfizh Intensif', '08 Jul 2026', 'Menunggu'],
-                    ['Siti Aisyah',    'MTs Al-Hikmah',        'Tahfizh Regular',  '07 Jul 2026', 'Diterima'],
-                    ['Muhammad Rizki', 'SD Negeri 2 Maros',    'Tahfizh Intensif', '06 Jul 2026', 'Menunggu'],
-                    ['Nur Fadilah',    'MI Darul Ulum',        'Tahsin',           '05 Jul 2026', 'Ditolak'],
-                    ['Habibi Rahman',  'SMP Islam Terpadu',    'Tahfizh Regular',  '04 Jul 2026', 'Menunggu'],
-                ] as $i => $row)
+                @forelse($pendaftarTerbaru as $i => $item)
                 <tr class="{{ $i % 2 === 0 ? 'bg-white' : 'bg-[#fafafa]' }} border-b border-[#eee] hover:bg-[#fff5f0] transition-colors">
-                    <td class="px-[16px] md:px-[20px] py-[12px] font-['Outfit'] font-semibold text-[#262626] text-[13px] md:text-[14px]">{{ $row[0] }}</td>
-                    <td class="px-[16px] md:px-[20px] py-[12px] font-['Outfit'] font-medium text-[#555] text-[13px] md:text-[14px] whitespace-nowrap">{{ $row[1] }}</td>
-                    <td class="px-[16px] md:px-[20px] py-[12px] font-['Outfit'] font-medium text-[#555] text-[13px] md:text-[14px] whitespace-nowrap">{{ $row[2] }}</td>
-                    <td class="px-[16px] md:px-[20px] py-[12px] font-['Outfit'] font-medium text-[#888] text-[13px] whitespace-nowrap">{{ $row[3] }}</td>
+                    <td class="px-[16px] md:px-[20px] py-[12px] font-['Outfit'] font-semibold text-[#262626] text-[13px] md:text-[14px]">{{ $item->nama_lengkap }}</td>
+                    <td class="px-[16px] md:px-[20px] py-[12px] font-['Outfit'] font-medium text-[#555] text-[13px] md:text-[14px] whitespace-nowrap">{{ $item->asal_sekolah }}</td>
+                    <td class="px-[16px] md:px-[20px] py-[12px] font-['Outfit'] font-medium text-[#888] text-[13px] whitespace-nowrap">{{ $item->created_at->format('d M Y') }}</td>
                     <td class="px-[16px] md:px-[20px] py-[12px]">
-                        @php
-                            $colors = ['Menunggu' => 'bg-[#fff3cc] text-[#856404]', 'Diterima' => 'bg-[#d4f5e2] text-[#1a7a45]', 'Ditolak' => 'bg-[#ffe5e5] text-[#c53030]'];
-                        @endphp
-                        <span class="inline-block {{ $colors[$row[4]] }} border border-[#262626] font-['Outfit'] font-semibold text-[11px] px-[10px] py-[3px] rounded-[6px]">{{ $row[4] }}</span>
+                        <span class="inline-block {{ $item->getStatusBadgeClass() }} border border-[#262626] font-['Outfit'] font-semibold text-[11px] px-[10px] py-[3px] rounded-[6px]">{{ ucfirst($item->status) }}</span>
                     </td>
                 </tr>
-                @endforeach
+                @empty
+                <tr>
+                    <td colspan="4" class="px-[16px] py-[24px] text-center">
+                        <p class="font-['Outfit'] font-medium text-[#888] text-[13px]">Belum ada pendaftar</p>
+                    </td>
+                </tr>
+                @endforelse
             </tbody>
         </table>
     </div>

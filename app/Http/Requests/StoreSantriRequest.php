@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreSantriRequest extends FormRequest
@@ -29,10 +28,10 @@ class StoreSantriRequest extends FormRequest
             'tempat_lahir' => 'required|string|max:255',
             'alamat' => 'required|string',
             'hp_santri' => 'nullable|string|max:20',
-            'nama_ayah' => 'required|string|max:255',
-            'hp_ayah' => 'required|string|max:20',
-            'nama_ibu' => 'required|string|max:255',
-            'hp_ibu' => 'required|string|max:20',
+            'nama_ayah' => 'nullable|string|max:255',
+            'hp_ayah' => 'nullable|string|max:20',
+            'nama_ibu' => 'nullable|string|max:255',
+            'hp_ibu' => 'nullable|string|max:20',
         ];
     }
 

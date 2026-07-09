@@ -23,7 +23,7 @@
 
         {{-- Main Content --}}
         <main>
-            <x-gallery.gallery-section />
+            <x-gallery.gallery-section :galeriByTahun="$galeriByTahun" />
         </main>
 
         {{-- Footer --}}

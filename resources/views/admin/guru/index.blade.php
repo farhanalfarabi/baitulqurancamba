@@ -54,7 +54,8 @@
                     </td>
                     <td class="px-[16px] py-[12px] flex gap-[8px]">
                         <a href="{{ route('admin.guru.edit', $item) }}" class="bg-[#f5f5f5] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#262626] text-[12px] px-[10px] py-[5px] rounded-[6px] shadow-[2px_2px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#262626] transition-all">Edit</a>
-                        <form method="POST" action="{{ route('admin.guru.destroy', $item) }}" onsubmit="return confirm('Yakin hapus data guru ini?')">
+                        <form method="POST" action="{{ route('admin.guru.destroy', $item) }}" x-data
+                            @submit.prevent="if (await confirmDialog({ message: 'Yakin hapus data guru ini?', confirmText: 'Ya, Hapus' })) $el.submit()">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="bg-[#ffe5e5] border-2 border-[#262626] font-['Outfit'] font-semibold text-[#c53030] text-[12px] px-[10px] py-[5px] rounded-[6px] shadow-[2px_2px_0px_#262626] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#262626] transition-all">Hapus</button>

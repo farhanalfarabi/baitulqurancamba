@@ -40,7 +40,7 @@
             <x-features-section />
 
             {{-- Testimonials --}}
-            <x-testimonials-section />
+            <x-testimonials-section :testimoni="$testimoni" />
 
             {{-- FAQ --}}
             <x-faq-section />
